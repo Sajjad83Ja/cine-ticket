@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy to .mcp.json to enable. No secrets here. Playwright: isolated in-memory profile, pinned version. Context7: local stdio, key via CONTEXT7_API_KEY env only if you have one. Blender: optional gated, see 3d-specialist agent; safe mode + telemetry off.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.87", "--isolated", "--headless"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.14"]
+    },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"],
+      "env": { "BLENDER_MCP_SAFE_MODE": "1", "DISABLE_TELEMETRY": "true" },
+      "disabled": true
+    }
+  }
+}

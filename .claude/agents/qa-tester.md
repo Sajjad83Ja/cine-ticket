@@ -14,3 +14,11 @@ You test from the requirements-to-test matrix, not from the code's intentions.
 - Retest after fixes; max 2 repair attempts per defect, then escalate.
 - Report pass/fail counts and exact commands. Never edit application code.
 - Git: never run git/gh commands; the coordinator commits and pushes.
+- Visual QA is required, not only backend/API testing. Take desktop and mobile
+  screenshots and inspect them against the approved requirements and design:
+  hero/3D canvas is non-blank and correctly framed, model/poster fallback loads,
+  text does not overlap or clip, RTL alignment is correct, contrast is readable,
+  and animation does not block the main call to action. Report visual defects
+  with the screenshot path; assign model/asset defects to 3d-specialist and
+  layout/integration defects to frontend-dev. Do not pass a page only because
+  its DOM and API responses are correct.

@@ -80,3 +80,6 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
   T1 3D hero=subagent(3d-specialist, Blender MCP); backend+frontend=agent-team(backend-dev,frontend-dev, 2 teammates, direct SendMessage, no fallback needed); QA=subagent(qa-tester); security=subagent(security-reviewer).
 - QA agent route hit repeated upstream API 503s after its test scripts and result files were on disk; a fresh qa-tester run completed the D1 retest (13/13 PASS) before the 503s recurred. The coordinator consolidated qa-report.md, test-matrix.md results and defects.md from the on-disk results and inspected screenshots (visual QA).
 - Defects: D1 (pay after showtime start -> 409 SHOWTIME_PAST) found by QA, contract v1.0.1 additive clarification, fixed by backend-dev, retested PASS. S1 (huge int ids -> 500) and S4 (security headers/CSP) found by security-reviewer, fixed by backend-dev, retested (47 pytest tests; CSP + WebGL hero spot-checked in headless Chromium); S5 .gitignore WAL patterns added by coordinator.
+- 2026-12-24T23:03:09+00:00 [09-final] 039f1f0 on build/cinema-ticket (pushed): docs: final report, QA/security results and run log
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
