@@ -40,3 +40,8 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-24 18:36 UTC SubagentStart: backend-dev
 - 2026-12-24 18:45 UTC SubagentStop: unknown
 - 2026-12-24 18:52 UTC SubagentStop: backend-dev
+- 2026-12-24T18:54:13+00:00 [04-backend] f6dd116 on build/cinema-ticket (pushed): feat(api): FastAPI + SQLite backend with atomic seat locking and tests
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+- 2026-12-24 18:58 UTC SubagentStop: unknown
+- 2026-12-24 19:39 UTC SubagentStop: frontend-dev

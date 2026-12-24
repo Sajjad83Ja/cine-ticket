@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Echo of the Hall poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0608"/><stop offset=".55" stop-color="#1c0a10"/><stop offset="1" stop-color="#07070b"/>
+    </linearGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3122e"/><stop offset="1" stop-color="#3a0812"/>
+    </linearGradient>
+    <radialGradient id="stage" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f5b642" stop-opacity=".55"/><stop offset="1" stop-color="#f5b642" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="34" y="40" width="532" height="620" fill="none" stroke="#f5b642" stroke-width="3" opacity=".55"/>
+  <rect x="54" y="60" width="492" height="580" fill="url(#curtain)" opacity=".85"/>
+  <g stroke="#2a0810" stroke-width="3" opacity=".8">
+    <path d="M90 60c12 180 12 400 0 580M150 60c10 180 10 400 0 580M210 60c8 180 8 400 0 580M270 60c6 180 6 400 0 580"/>
+    <path d="M510 60c-12 180-12 400 0 580M450 60c-10 180-10 400 0 580M390 60c-8 180-8 400 0 580M330 60c-6 180-6 400 0 580"/>
+  </g>
+  <ellipse cx="300" cy="400" rx="170" ry="120" fill="url(#stage)"/>
+  <g fill="#f5f0e6" opacity=".9">
+    <rect x="262" y="360" width="76" height="96" rx="8" fill="#0b0b12" stroke="#f5b642" stroke-width="3"/>
+    <circle cx="300" cy="398" r="22" fill="none" stroke="#2fd6c9" stroke-width="3"/>
+    <circle cx="300" cy="398" r="7" fill="#f5b642"/>
+  </g>
+  <g fill="none" stroke="#f5b642" stroke-width="2" opacity=".6">
+    <path d="M140 330c40-30 80-46 120-50M460 330c-40-30-80-46-120-50"/>
+    <path d="M120 500c50 26 110 40 180 42M480 500c-50 26-110 40-180 42"/>
+  </g>
+  <g fill="#0b0b12">
+    <path d="M0 690c100-20 200-16 300 6 100-22 200-26 300-6v210H0z"/>
+  </g>
+  <g fill="#b3122e">
+    <path d="M80 740h72v70H80zM200 752h72v58h-72zM328 752h72v58h-72zM448 740h72v70h-72z" opacity=".75"/>
+  </g>
+  <text x="300" y="762" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="62" font-weight="800" fill="#f5f0e6">پژواک تالار</text>
+  <text x="300" y="804" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" fill="#ffd9a0" letter-spacing="2">ECHO OF THE HALL</text>
+</svg>

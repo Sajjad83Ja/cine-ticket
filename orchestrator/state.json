@@ -26,12 +26,12 @@
       "updated": "2026-12-24T18:54:04+00:00"
     },
     "frontend": {
-      "percent": 10,
-      "stage": "T1 3D hero assets in Blender (GLB + fallback poster)",
-      "status": "active",
-      "mode": "subagent",
-      "agents": "3d-specialist",
-      "updated": "2026-12-24T17:06:07+00:00"
+      "percent": 100,
+      "stage": "T1 3D hero + T11-T16 web app; typecheck/build ok",
+      "status": "done",
+      "mode": "agent-team",
+      "agents": "backend-dev,frontend-dev,3d-specialist",
+      "updated": "2026-12-24T19:40:00+00:00"
     },
     "testing": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "7b7dd6f",
-    "last_stage": "04-3d-assets",
+    "last_commit": "f6dd116",
+    "last_stage": "04-backend",
     "pending_push": false,
-    "updated": "2026-12-24T18:16:13+00:00",
+    "updated": "2026-12-24T18:54:13+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -94,6 +94,12 @@
         "stage": "04-3d-assets",
         "commit": "7b7dd6f",
         "message": "feat(assets): Blender cinema hero GLB and fallback poster\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "04-backend",
+        "commit": "f6dd116",
+        "message": "feat(api): FastAPI + SQLite backend with atomic seat locking and tests\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
