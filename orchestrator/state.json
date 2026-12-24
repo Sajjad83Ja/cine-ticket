@@ -26,12 +26,12 @@
       "agents": null
     },
     "frontend": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 10,
+      "stage": "T1 3D hero assets in Blender (GLB + fallback poster)",
+      "status": "active",
+      "mode": "subagent",
+      "agents": "3d-specialist",
+      "updated": "2026-12-24T17:06:07+00:00"
     },
     "testing": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "8586dbd",
-    "last_stage": "02-research",
+    "last_commit": "6476326",
+    "last_stage": "03-architecture",
     "pending_push": false,
-    "updated": "2026-12-24T16:39:29+00:00",
+    "updated": "2026-12-24T17:05:48+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -82,6 +82,12 @@
         "stage": "02-research",
         "commit": "8586dbd",
         "message": "docs(cinema-ticket): approved requirements v1.1 (interactive GLB hero)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "03-architecture",
+        "commit": "6476326",
+        "message": "docs(cinema-ticket): architecture, UML, frozen OpenAPI contract, task board\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
