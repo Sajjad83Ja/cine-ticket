@@ -2,12 +2,12 @@
   "project": "CineTicket — Persian RTL cinema ticket booking",
   "tracks": {
     "requirements": {
-      "percent": 60,
-      "stage": "research + requirements written; awaiting approval gate",
-      "status": "blocked",
+      "percent": 100,
+      "stage": "approved at Gate 1 (v1.1, hero interactive GLB)",
+      "status": "done",
       "mode": "subagent",
       "agents": "researcher-requirements",
-      "updated": "2026-12-24T16:29:40+00:00"
+      "updated": "2026-12-24T16:39:23+00:00"
     },
     "design": {
       "percent": 0,
@@ -61,15 +61,21 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "00617bd",
-    "last_stage": "01-intake",
+    "last_commit": "2fef385",
+    "last_stage": "02-research",
     "pending_push": false,
-    "updated": "2026-12-24T16:23:55+00:00",
+    "updated": "2026-12-24T16:29:53+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
         "commit": "00617bd",
         "message": "chore: scaffold workflow, agents, hooks and intake answers\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "02-research",
+        "commit": "2fef385",
+        "message": "docs(cinema-ticket): research notes and requirements\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
