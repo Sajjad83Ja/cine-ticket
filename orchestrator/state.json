@@ -10,12 +10,12 @@
       "updated": "2026-12-24T16:39:23+00:00"
     },
     "design": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "approved at Gate 2; contract frozen v1.0.0",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "architect",
+      "updated": "2026-12-24T17:05:17+00:00"
     },
     "backend": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "2fef385",
+    "last_commit": "8586dbd",
     "last_stage": "02-research",
     "pending_push": false,
-    "updated": "2026-12-24T16:29:53+00:00",
+    "updated": "2026-12-24T16:39:29+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -76,6 +76,12 @@
         "stage": "02-research",
         "commit": "2fef385",
         "message": "docs(cinema-ticket): research notes and requirements\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "02-research",
+        "commit": "8586dbd",
+        "message": "docs(cinema-ticket): approved requirements v1.1 (interactive GLB hero)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]

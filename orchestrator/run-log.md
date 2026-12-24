@@ -15,3 +15,9 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-24 16:37 UTC SubagentStart: researcher-requirements
 - 2026-12-24 16:37 UTC SubagentStop: unknown
 - 2026-12-24 16:38 UTC SubagentStop: researcher-requirements
+- 2026-12-24T16:39:29+00:00 [02-research] 8586dbd on build/cinema-ticket (pushed): docs(cinema-ticket): approved requirements v1.1 (interactive GLB hero)
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+- 2026-12-24 16:39 UTC SubagentStart: architect
+- 2026-12-24 16:40 UTC SubagentStop: unknown
+- 2026-12-24 16:58 UTC SubagentStop: architect
