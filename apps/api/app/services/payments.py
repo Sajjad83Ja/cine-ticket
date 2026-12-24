@@ -57,7 +57,11 @@ def pay_hold(settings: Settings, user: dict, hold_id: str, simulate_failure: boo
         now = utc_now()
         purge(conn, now)
 
-        row = conn.execute("SELECT * FROM holds WHERE id = ? AND user_id = ?", (hold_id, user["id"])).fetchone()
+        row = conn.execute(
+            "SELECT h.*, st.starts_at AS showtime_starts_at FROM holds h "
+            "JOIN showtimes st ON st.id = h.showtime_id WHERE h.id = ? AND h.user_id = ?",
+            (hold_id, user["id"]),
+        ).fetchone()
         if row is None:
             conn.execute("ROLLBACK")
             raise not_found("Hold not found")
@@ -73,6 +77,15 @@ def pay_hold(settings: Settings, user: dict, hold_id: str, simulate_failure: boo
                 conn.execute("UPDATE holds SET status = 'expired' WHERE id = ?", (hold_id,))
             conn.execute("COMMIT")
             raise ApiError(409, "HOLD_EXPIRED", "Hold has expired", {"hold_id": hold_id})
+
+        # Contract v1.0.1: a started showtime is not bookable, even with an active hold.
+        if row["showtime_starts_at"] <= now:
+            conn.execute("DELETE FROM seat_locks WHERE hold_id = ?", (hold_id,))
+            conn.execute("UPDATE holds SET status = 'expired' WHERE id = ?", (hold_id,))
+            conn.execute("COMMIT")
+            raise ApiError(
+                409, "SHOWTIME_PAST", "This showtime has already started", {"showtime_id": row["showtime_id"]}
+            )
 
         seats = conn.execute(
             "SELECT s.id, s.row_no, s.seat_no, s.tier, s.price FROM hold_seats hs "

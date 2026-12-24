@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import time
+from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
 
@@ -14,6 +16,50 @@ def _make_hold(client, showtime_id: int, seat_ids: list[str]) -> dict:
     r = client.post("/api/holds", json={"showtime_id": showtime_id, "seat_ids": seat_ids})
     assert r.status_code == 201, r.text
     return r.json()
+
+
+def test_pay_after_showtime_started_409_showtime_past(client, settings):
+    """D1 regression (contract v1.0.1): an active hold on a started showtime cannot be paid."""
+    register(client, "started@example.com")
+    starts_at = (datetime.now(timezone.utc) + timedelta(seconds=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with sqlite3.connect(settings.db_path) as conn:
+        movie_id = conn.execute("SELECT id FROM movies ORDER BY id LIMIT 1").fetchone()[0]
+        cur = conn.execute(
+            "INSERT INTO showtimes (movie_id, hall, starts_at) VALUES (?, 'سالن اصلی', ?)", (movie_id, starts_at)
+        )
+        conn.commit()
+        showtime_id = cur.lastrowid
+
+    hold = _make_hold(client, showtime_id, ["R2-S5"])
+
+    # wait until the showtime has started (start + 1.5 s)
+    start_dt = datetime.strptime(starts_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    remaining = (start_dt + timedelta(seconds=1.5) - datetime.now(timezone.utc)).total_seconds()
+    if remaining > 0:
+        time.sleep(remaining)
+
+    r = client.post(f"/api/holds/{hold['id']}/pay", json={})
+    assert r.status_code == 409, r.text
+    err = r.json()["error"]
+    assert err["code"] == "SHOWTIME_PAST"
+    assert err["details"] == {"showtime_id": showtime_id}
+
+    with sqlite3.connect(settings.db_path) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM booking_seats").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM seat_locks WHERE hold_id = ?", (hold["id"],)).fetchone()[0] == 0
+        assert conn.execute("SELECT status FROM holds WHERE id = ?", (hold["id"],)).fetchone()[0] == "expired"
+
+    seats = client.get(f"/api/showtimes/{showtime_id}/seats").json()["seats"]
+    seat = next(s for s in seats if s["seat_id"] == "R2-S5")
+    assert seat["state"] == "available" and seat["held_by_me"] is False
+
+    # a second pay attempt is still rejected (4xx) and still creates no booking
+    r2 = client.post(f"/api/holds/{hold['id']}/pay", json={})
+    assert 400 <= r2.status_code < 500
+    assert r2.json()["error"]["code"] in ("HOLD_EXPIRED", "SHOWTIME_PAST")
+    with sqlite3.connect(settings.db_path) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 0
 
 
 def test_pay_success_creates_booking(client, future_showtime_id):

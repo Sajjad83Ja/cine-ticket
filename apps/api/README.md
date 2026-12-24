@@ -69,6 +69,12 @@ Small clarifications where the OpenAPI text leaves a detail open; no schema chan
   -> `400 VALIDATION_ERROR {field: "simulate_failure"}`). A malformed JSON body or a non-JSON
   `Content-Type` on a mutating API request with a body -> `400 VALIDATION_ERROR` (CSRF stance,
   architecture §7).
+- **Pay after showtime start (contract v1.0.1).** `POST /api/holds/{id}/pay` checks, in order:
+  already paid -> `409 HOLD_ALREADY_PAID`; expired/released/failed or `expires_at <= now` ->
+  `409 HOLD_EXPIRED`; showtime started (`starts_at <= now`) -> releases the hold's seat locks,
+  sets the hold to `expired`, commits, and returns `409 SHOWTIME_PAST {showtime_id}` with no
+  booking; this runs before `simulate_failure`. A later pay on the same hold then returns
+  `409 HOLD_EXPIRED`.
 - **Hold id format.** A malformed `hold_id`/`booking_id` in the path (`^[0-9a-f]{32}$`) ->
   `400 VALIDATION_ERROR`; a well-formed id that is unknown or owned by another user ->
   `404 NOT_FOUND` (ownership never leaks existence).

@@ -223,7 +223,9 @@ Then, inside the same transaction:
 3. **Pay** (`POST /api/holds/{id}/pay`): load hold (owner only, else `404`). If `status='paid'`
    -> `409 HOLD_ALREADY_PAID {booking_id}` (no second booking, AC-30). If status is not `active`
    (expired by purge, released, failed) or `expires_at <= now` -> purge its locks if any ->
-   `COMMIT` -> `409 HOLD_EXPIRED`. If `simulate_failure` is true -> delete `seat_locks` for the
+   `COMMIT` -> `409 HOLD_EXPIRED`. If the showtime has already started (`starts_at <= now`) ->
+   delete `seat_locks` for the hold, `status='expired'`, `COMMIT` -> `409 SHOWTIME_PAST
+   {showtime_id}` (AC-08; contract v1.0.1, defect D1). If `simulate_failure` is true -> delete `seat_locks` for the
    hold, `status='failed'`, `COMMIT` -> `402 PAYMENT_FAILED {hold_id, released_seats}` (AC-28).
    Otherwise: verify seat count <= 6 (else `409 HOLD_LIMIT_EXCEEDED`), generate ticket code
    `CT-` + 6 chars from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` via `secrets.choice` (retry on

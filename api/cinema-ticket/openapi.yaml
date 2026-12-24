@@ -1,12 +1,15 @@
-# CineTicket API — FROZEN CONTRACT v1.0.0 (2026-12-24)
-# Status: submitted for Gate 2 approval. Both backend-dev and frontend-dev build against this file.
+# CineTicket API — FROZEN CONTRACT v1.0.1 (2026-12-25)
+# Status: approved at Gate 2 (v1.0.0) and in force. Both backend-dev and frontend-dev build against this file.
 # Change control: after approval, any change requires the architect + coordinator gate and a version
 # note below. Do not add endpoints outside the MVP list.
 # Version notes: v1.0.0 — initial frozen contract (Gate 2 submission).
+#                v1.0.1 — additive clarification (coordinator gate, defect D1): POST /api/holds/{id}/pay
+#                         returns 409 SHOWTIME_PAST when the showtime has already started (AC-08);
+#                         no new endpoints, fields, or error codes.
 openapi: 3.1.0
 info:
   title: CineTicket API
-  version: 1.0.0
+  version: 1.0.1
   description: |
     Persian RTL cinema ticket booking (fictional data, simulated payment).
     Conventions:
@@ -605,7 +608,9 @@ paths:
         immediately; when absent or `false` the payment succeeds inside one transaction.
         Paying an expired hold returns 409 HOLD_EXPIRED and changes nothing. Paying an
         already-paid hold returns 409 HOLD_ALREADY_PAID with the existing booking id and
-        never creates a second booking (idempotent rejection). On success the hold's seats
+        never creates a second booking (idempotent rejection). Paying after the showtime has
+        started returns 409 SHOWTIME_PAST, releases the hold's seats, and creates no booking
+        (AC-08). On success the hold's seats
         become a confirmed booking with a unique ticket code (`CT-` + 6 uppercase
         alphanumerics from the unambiguous set A-Z minus I,O plus 2-9).
       security:
@@ -678,11 +683,18 @@ paths:
                   message: "Hold not found"
                   details: {}
         '409':
-          description: Hold expired, already paid, seat conflict, or seat limit
+          description: Hold expired, already paid, seat conflict, seat limit, or showtime already started
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Error'}
               examples:
+                showtime_past:
+                  summary: Showtime already started; seats released, no booking
+                  value:
+                    error:
+                      code: SHOWTIME_PAST
+                      message: "This showtime has already started"
+                      details: {showtime_id: 11}
                 hold_expired:
                   summary: Hold expired (or was released/failed earlier); nothing else released
                   value:

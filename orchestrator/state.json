@@ -42,12 +42,12 @@
       "updated": "2026-12-24T22:41:30+00:00"
     },
     "security": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 10,
+      "stage": "security review in progress",
+      "status": "active",
+      "mode": "subagent",
+      "agents": "security-reviewer",
+      "updated": "2026-12-24T22:42:12+00:00"
     },
     "deploy": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "594f5b1",
-    "last_stage": "05-frontend",
+    "last_commit": "2fa9551",
+    "last_stage": "06-qa",
     "pending_push": false,
-    "updated": "2026-12-24T19:40:09+00:00",
+    "updated": "2026-12-24T22:41:36+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -106,6 +106,12 @@
         "stage": "05-frontend",
         "commit": "594f5b1",
         "message": "feat(web): Persian RTL React frontend with seat map, checkout and R3F hero\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "06-qa",
+        "commit": "2fa9551",
+        "message": "test(cinema-ticket): QA report, test matrix results and defect log (D1)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
