@@ -18,12 +18,12 @@
       "updated": "2026-12-24T17:05:17+00:00"
     },
     "backend": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "T2-T10 done; 43 tests pass; 10-thread race verified",
+      "status": "done",
+      "mode": "agent-team",
+      "agents": "backend-dev",
+      "updated": "2026-12-24T18:54:04+00:00"
     },
     "frontend": {
       "percent": 10,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "6476326",
-    "last_stage": "03-architecture",
+    "last_commit": "7b7dd6f",
+    "last_stage": "04-3d-assets",
     "pending_push": false,
-    "updated": "2026-12-24T17:05:48+00:00",
+    "updated": "2026-12-24T18:16:13+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -88,6 +88,12 @@
         "stage": "03-architecture",
         "commit": "6476326",
         "message": "docs(cinema-ticket): architecture, UML, frozen OpenAPI contract, task board\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "04-3d-assets",
+        "commit": "7b7dd6f",
+        "message": "feat(assets): Blender cinema hero GLB and fallback poster\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]

@@ -27,3 +27,16 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-24 17:06 UTC SubagentStart: 3d-specialist
 - 2026-12-24 17:06 UTC SubagentStop: unknown
 - 2026-12-24 18:14 UTC SubagentStop: 3d-specialist
+- 2026-12-24T18:16:13+00:00 [04-3d-assets] 7b7dd6f on build/cinema-ticket (pushed): feat(assets): Blender cinema hero GLB and fallback poster
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+- 2026-12-24 18:16 UTC SubagentStart: backend-dev
+- 2026-12-24 18:16 UTC SubagentStart: frontend-dev
+- 2026-12-24 18:17 UTC SubagentStop: unknown
+- 2026-12-24 18:30 UTC SubagentStop: backend-dev
+- 2026-12-24 18:30 UTC SubagentStart: backend-dev
+- 2026-12-24 18:30 UTC SubagentStop: unknown
+- 2026-12-24 18:35 UTC SubagentStop: backend-dev
+- 2026-12-24 18:36 UTC SubagentStart: backend-dev
+- 2026-12-24 18:45 UTC SubagentStop: unknown
+- 2026-12-24 18:52 UTC SubagentStop: backend-dev
