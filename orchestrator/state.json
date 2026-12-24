@@ -1,0 +1,76 @@
+{
+  "project": "CineTicket — Persian RTL cinema ticket booking",
+  "tracks": {
+    "requirements": {
+      "percent": 10,
+      "stage": "intake done; research + requirements",
+      "status": "active",
+      "mode": "subagent",
+      "agents": "researcher-requirements",
+      "updated": "2026-12-24T16:23:24+00:00"
+    },
+    "design": {
+      "percent": 0,
+      "stage": "not started",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    },
+    "backend": {
+      "percent": 0,
+      "stage": "not started",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    },
+    "frontend": {
+      "percent": 0,
+      "stage": "not started",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    },
+    "testing": {
+      "percent": 0,
+      "stage": "not started",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    },
+    "security": {
+      "percent": 0,
+      "stage": "not started",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    },
+    "deploy": {
+      "percent": 0,
+      "stage": "awaiting approval (boxd.sh)",
+      "status": "todo",
+      "updated": null,
+      "mode": null,
+      "agents": null
+    }
+  },
+  "git": {
+    "branch": "build/cinema-ticket",
+    "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
+    "last_commit": null,
+    "last_stage": null,
+    "pending_push": false,
+    "updated": null,
+    "checkpoints": []
+  },
+  "deploy": {
+    "url": null,
+    "commit": null,
+    "approved": false,
+    "updated": null
+  }
+}
