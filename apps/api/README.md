@@ -89,6 +89,21 @@ Small clarifications where the OpenAPI text leaves a detail open; no schema chan
 - **Ticket codes.** `CT-` + 6 chars from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, generated with
   `secrets.choice`; unique constraint with retry (max 8) on collision.
 
+## Security headers
+
+Every response (API JSON, SPA HTML/assets, error envelopes, CSRF rejections) carries:
+
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: no-referrer`
+- `X-Frame-Options: DENY`
+- `Content-Security-Policy`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`
+
+CSP rationale: the Vite build emits external module scripts only (no inline `<script>`), so
+`script-src 'self'` is enough; React/GSAP set inline `style` attributes, so `style-src` allows
+`'unsafe-inline'`; Vazirmatn and posters are self-hosted; three.js `GLTFLoader` loads embedded
+textures (and the optional DRACO decoder) through `blob:` URLs, hence `img-src`/`connect-src`/
+`worker-src` include `blob:`. No `'unsafe-eval'` is granted.
+
 ## Notes
 
 - Passwords: `argon2-cffi` 25.1.0 has a working cp314 wheel on this machine (no bcrypt fallback

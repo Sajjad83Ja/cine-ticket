@@ -40,7 +40,24 @@ Security review: 2026-12-25 (`docs/cinema-ticket/security-report.md`). Medium+ i
 
 | ID | Severity | Title | Steps | Expected | Actual | Owner | Status |
 |----|----------|-------|-------|----------|--------|-------|--------|
-| S1 | medium | Out-of-range integer ids return `500 INTERNAL_ERROR` instead of 400 `VALIDATION_ERROR` | With a registered session: `POST /api/holds` body `{"showtime_id": 1000000000000000000000000000000, "seat_ids": ["R5-S5"]}`; or `GET /api/movies/1000000000000000000000000000000`; or `GET /api/showtimes/1000000000000000000000000000000` (guest OK) | `400 VALIDATION_ERROR` envelope (malformed input), no 500 | `500 {"error":{"code":"INTERNAL_ERROR","message":"Internal server error"}}`; server log: `OverflowError: Python int too large to convert to SQLite INTEGER` | backend-dev | open |
+| S1 | medium | Out-of-range integer ids return `500 INTERNAL_ERROR` instead of 400 `VALIDATION_ERROR` | With a registered session: `POST /api/holds` body `{"showtime_id": 1000000000000000000000000000000, "seat_ids": ["R5-S5"]}`; or `GET /api/movies/1000000000000000000000000000000`; or `GET /api/showtimes/1000000000000000000000000000000` (guest OK) | `400 VALIDATION_ERROR` envelope (malformed input), no 500 | `500 {"error":{"code":"INTERNAL_ERROR","message":"Internal server error"}}`; server log: `OverflowError: Python int too large to convert to SQLite INTEGER` | backend-dev | **Fixed & retested PASS** (2026-12-25) |
 
 - S1 evidence: `apps/api/app/schemas.py:70` (`CreateHoldRequest.showtime_id: int`, no upper bound); `apps/api/app/routers/movies.py:20` and `apps/api/app/routers/showtimes.py:15,31` only reject `< 1`. Fix: bound integer ids (e.g. `Field(ge=1, le=2**63 - 1)` or a smaller cap) so FastAPI's validation handler returns the 400 envelope; add regression tests for holds, movie detail and showtime detail.
 - Non-blocking hardening notes (S2–S7 in the security report: body size limit, per-IP throttle, security headers, `.gitignore` WAL patterns, `CT_COOKIE_SECURE=1` in production) are tracked in `docs/cinema-ticket/security-report.md`, not as defects.
+
+## Security defect resolution
+- **S1** (backend-dev, 2026-12-25): integer ids are now bounded to SQLite's signed 64-bit range —
+  `CreateHoldRequest.showtime_id` uses `Field(ge=1, le=2**63-1)` (`app/schemas.py`), and the
+  `movie_id` / `showtime_id` path params in `routers/movies.py` and `routers/showtimes.py` return
+  `400 VALIDATION_ERROR` for values `< 1` or `> 2**63-1` (max int → `404 NOT_FOUND`, no overflow).
+  Regression tests: `test_catalog.py::test_huge_integer_ids_return_400_validation_error`,
+  `test_holds.py::test_hold_huge_showtime_id_400_validation_error`. Retest: `uv run pytest -q`
+  → 47 passed; live repros return the 400 envelope. Attempts used: 1 of 2.
+- **S4** (low, hardening — done with the S1 fix): `app/main.py` now adds `X-Content-Type-Options:
+  nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and a CSP on every response.
+  Coordinator spot-check of the built SPA under the CSP in headless Chromium (software WebGL):
+  hero canvas rendered the 3D scene, 0 CSP violations, 0 page errors
+  (`.playwright-mcp/qa/check_csp.cjs`, screenshot `csp-hero.png`).
+- **S5** (info): `.gitignore` now includes `*.db-wal`, `*.db-shm`, `apps/api/data/`.
+- Remaining accepted risks: S2 (body size cap), S3 (per-process login throttle), S6
+  (`CT_COOKIE_SECURE=1` is a deploy requirement), S7 (contract-mandated EMAIL_TAKEN).

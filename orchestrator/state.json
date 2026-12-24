@@ -34,20 +34,20 @@
       "updated": "2026-12-24T19:40:00+00:00"
     },
     "testing": {
-      "percent": 70,
-      "stage": "QA pass: 193/194 checks PASS, 1 defect D1 found, fixed, retested 13/13; pytest 44",
-      "status": "active",
+      "percent": 100,
+      "stage": "QA pass: 47 pytest tests, 193/194 + retest 13/13; D1 fixed & retested",
+      "status": "done",
       "mode": "subagent",
       "agents": "qa-tester",
-      "updated": "2026-12-24T22:41:30+00:00"
+      "updated": "2026-12-24T23:00:54+00:00"
     },
     "security": {
-      "percent": 80,
-      "stage": "review PASS WITH NOTES; S1 medium + S4 low routed to backend-dev",
-      "status": "active",
+      "percent": 100,
+      "stage": "PASS WITH NOTES; S1/S4/S5 fixed & retested; S2/S3/S6/S7 accepted",
+      "status": "done",
       "mode": "subagent",
       "agents": "security-reviewer",
-      "updated": "2026-12-24T22:47:52+00:00"
+      "updated": "2026-12-24T23:00:55+00:00"
     },
     "deploy": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "ea1f782",
-    "last_stage": "08-defect-fixes",
+    "last_commit": "db8795f",
+    "last_stage": "07-security",
     "pending_push": false,
-    "updated": "2026-12-24T22:42:50+00:00",
+    "updated": "2026-12-24T22:47:58+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -118,6 +118,12 @@
         "stage": "08-defect-fixes",
         "commit": "ea1f782",
         "message": "fix(api): reject paying a hold after showtime start with 409 SHOWTIME_PAST (D1)\n\nContract v1.0.1 additive clarification; regression test added.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "07-security",
+        "commit": "db8795f",
+        "message": "docs(security): security review report and S1 defect record\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]

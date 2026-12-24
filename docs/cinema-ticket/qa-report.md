@@ -11,7 +11,8 @@ Verdict: **PASS** — all 47 acceptance criteria verified; 1 high defect found, 
   36 showtimes). Browser: Chromium headless via Playwright (desktop 1280 px and mobile 360 px).
 
 ## Commands run
-- `cd apps/api && uv run pytest -q -p no:warnings` → **44 passed** (was 43; +1 D1 regression test).
+- `cd apps/api && uv run pytest -q -p no:warnings` → **44 passed** after the D1 fix, then **47 passed**
+  after the security fixes (S1 regression tests + security-headers test).
 - `cd apps/web && npm run typecheck` → clean; `npm run check:fa` → ok; `npm run build` → ok
   (`index` JS 408 kB / gzip 131 kB; lazy `Hero3D` chunk 1,016 kB / gzip 281 kB; CSS 36 kB).
 - `.playwright-mcp/qa/api_checks.py` (live HTTP + DB checks) → 83 PASS / 1 FAIL (D1).
@@ -20,7 +21,8 @@ Verdict: **PASS** — all 47 acceptance criteria verified; 1 high defect found, 
 - `.playwright-mcp/qa/empty_state.cjs` (empty DB) → 4 PASS.
 - `.playwright-mcp/qa/retest_d1.py` (after fix) → 13 PASS / 0 FAIL.
 
-Totals: initial **193 PASS / 1 FAIL** (194 checks) + retest 13/13 PASS + pytest 44/44.
+Totals: initial **193 PASS / 1 FAIL** (194 checks) + retest 13/13 PASS + pytest 47/47.
+Security review (separate stage) found S1 (medium) and S4/S5 (low/info), all fixed and re-verified.
 
 ## Coverage highlights
 - Seat-map RTL: 80 seats, row 1 nearest the screen, seat 1 rightmost; four states with color +

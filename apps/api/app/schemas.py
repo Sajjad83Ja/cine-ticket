@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import re
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 SEAT_ID_RE = re.compile(r"^R[1-8]-S([1-9]|10)$")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MAX_HOLD_SEATS = 6
+# SQLite INTEGER is signed 64-bit; larger ints raise OverflowError when bound.
+MAX_SQLITE_INT = 2**63 - 1
 
 
 class RegisterRequest(BaseModel):
@@ -67,7 +69,7 @@ class CreateHoldRequest(BaseModel):
 
     model_config = ConfigDict(extra="ignore")
 
-    showtime_id: int
+    showtime_id: int = Field(ge=1, le=MAX_SQLITE_INT)
     seat_ids: list[str]
 
 

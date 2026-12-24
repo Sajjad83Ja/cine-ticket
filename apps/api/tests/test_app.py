@@ -91,3 +91,25 @@ def test_csrf_requires_json_content_type(client):
     r = client.post("/api/holds", content="showtime_id=1", headers={"content-type": "application/x-www-form-urlencoded"})
     assert r.status_code == 400
     assert r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_security_headers_on_api_spa_and_errors(tmp_path):
+    """S4: baseline security headers on every response (API, SPA, errors, CSRF rejections)."""
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("<html>spa</html>", encoding="utf-8")
+    settings = Settings(db_path=tmp_path / "db.sqlite", web_dist=dist, sweep_interval_seconds=0)
+    with TestClient(create_app(settings)) as c:
+        for path in ("/api/health", "/", "/movies/1", "/api/movies/99999", "/api/nope", "/api/movies/abc"):
+            r = c.get(path)
+            assert r.headers["x-content-type-options"] == "nosniff", path
+            assert r.headers["referrer-policy"] == "no-referrer", path
+            assert r.headers["x-frame-options"] == "DENY", path
+            csp = r.headers["content-security-policy"]
+            assert "default-src 'self'" in csp and "script-src 'self'" in csp and "frame-ancestors 'none'" in csp
+
+        # CSRF rejection path returns a response from middleware, not a route: headers still apply
+        r = c.post("/api/holds", content="x=1", headers={"content-type": "application/x-www-form-urlencoded"})
+        assert r.status_code == 400
+        assert r.headers["x-content-type-options"] == "nosniff"
+        assert r.headers["x-frame-options"] == "DENY"

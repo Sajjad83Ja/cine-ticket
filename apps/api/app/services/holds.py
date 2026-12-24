@@ -58,8 +58,6 @@ def _validate(data: CreateHoldRequest) -> list[str]:
         )
     if not seat_ids or len(unique) != len(seat_ids) or not all(isinstance(s, str) and SEAT_ID_RE.match(s) for s in seat_ids):
         raise validation("seat_ids must contain 1 to 6 unique seat ids", "seat_ids")
-    if data.showtime_id < 1:
-        raise validation("showtime_id must be a positive integer", "showtime_id")
     return seat_ids
 
 

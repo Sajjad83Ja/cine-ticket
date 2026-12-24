@@ -17,6 +17,23 @@ from .routers import auth, bookings, holds, movies, showtimes
 from .seed import seed_if_empty
 
 
+# CSP tuned for the built SPA: Vite emits external module scripts only (no inline script),
+# fonts/posters are self-hosted, React/GSAP set inline style attributes, and three.js
+# GLTFLoader loads embedded textures/workers via blob: URLs.
+CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; "
+    "worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+)
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": CSP,
+}
+
+
 def _error_response(status: int, code: str, message: str, details: dict | None = None) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message, "details": details or {}}})
 
@@ -89,6 +106,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if has_body and not content_type.startswith("application/json"):
                 return _error_response(400, "VALIDATION_ERROR", "Content-Type must be application/json")
         return await call_next(request)
+
+    @app.middleware("http")
+    async def _security_headers(request: Request, call_next):
+        # Registered last so it wraps every response, including CSRF rejections and error envelopes.
+        response = await call_next(request)
+        for name, value in SECURITY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        return response
 
     app.include_router(auth.router)
     app.include_router(movies.router)

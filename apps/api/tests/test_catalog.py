@@ -101,3 +101,33 @@ def test_namespace_cleanup(client, settings):
     assert u["id"] >= 1
     with sqlite3.connect(settings.db_path) as conn:
         assert conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
+
+
+HUGE = 10**30  # well beyond SQLite's signed 64-bit INTEGER
+
+
+def test_huge_integer_ids_return_400_validation_error(client):
+    """S1: out-of-range integer ids must be a 400 VALIDATION_ERROR envelope, never a 500."""
+    for path in (f"/api/movies/{HUGE}", f"/api/showtimes/{HUGE}", f"/api/showtimes/{HUGE}/seats"):
+        r = client.get(path)
+        assert r.status_code == 400, (path, r.status_code, r.text)
+        assert r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    # negative and non-numeric ids
+    for path in (
+        "/api/movies/-1",
+        "/api/showtimes/-1",
+        "/api/showtimes/-1/seats",
+        "/api/movies/abc",
+        "/api/showtimes/abc",
+        "/api/showtimes/abc/seats",
+    ):
+        r = client.get(path)
+        assert r.status_code == 400, (path, r.status_code, r.text)
+        assert r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    # SQLite max int is in range (no overflow): simply not found
+    for path in (f"/api/movies/{2**63 - 1}", f"/api/showtimes/{2**63 - 1}", f"/api/showtimes/{2**63 - 1}/seats"):
+        r = client.get(path)
+        assert r.status_code == 404, (path, r.status_code, r.text)
+        assert r.json()["error"]["code"] == "NOT_FOUND"

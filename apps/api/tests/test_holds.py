@@ -167,3 +167,26 @@ def test_ownership_404_for_other_user(client, app, future_showtime_id):
         assert other.delete(f"/api/holds/{hold['id']}").status_code == 404
         assert other.post(f"/api/holds/{hold['id']}/pay").status_code == 404
         assert other.get("/api/holds/" + "0" * 32).status_code == 404
+
+
+def test_hold_huge_showtime_id_400_validation_error(client, future_showtime_id):
+    """S1: an out-of-range showtime_id is a 400 VALIDATION_ERROR envelope, never a 500."""
+    register(client, "huge@example.com")
+    r = client.post("/api/holds", json={"showtime_id": 10**30, "seat_ids": ["R5-S5"]})
+    assert r.status_code == 400, r.text
+    err = r.json()["error"]
+    assert err["code"] == "VALIDATION_ERROR"
+    assert err["details"]["field"] == "showtime_id"
+
+    for bad in ("abc", 0, -5, 2**63):
+        r = client.post("/api/holds", json={"showtime_id": bad, "seat_ids": ["R5-S5"]})
+        assert r.status_code == 400, (bad, r.status_code, r.text)
+        assert r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    # SQLite max int is in range (no overflow): no such showtime -> 404 NOT_FOUND
+    r = client.post("/api/holds", json={"showtime_id": 2**63 - 1, "seat_ids": ["R5-S5"]})
+    assert r.status_code == 404 and r.json()["error"]["code"] == "NOT_FOUND"
+
+    # nothing was held
+    seats = client.get(f"/api/showtimes/{future_showtime_id}/seats").json()
+    assert seats["showtime"]["held_seats"] == 0
