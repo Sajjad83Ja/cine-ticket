@@ -60,3 +60,10 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-24 22:42 UTC SubagentStart: security-reviewer
+- 2026-12-24T22:42:50+00:00 [08-defect-fixes] ea1f782 on build/cinema-ticket (pushed): fix(api): reject paying a hold after showtime start with 409 SHOWTIME_PAST (D1)
+
+Contract v1.0.1 additive clarification; regression test added.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+- 2026-12-24 22:46 UTC SubagentStop: security-reviewer
+- 2026-12-24 22:46 UTC SubagentStart: backend-dev

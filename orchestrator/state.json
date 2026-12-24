@@ -42,12 +42,12 @@
       "updated": "2026-12-24T22:41:30+00:00"
     },
     "security": {
-      "percent": 10,
-      "stage": "security review in progress",
+      "percent": 80,
+      "stage": "review PASS WITH NOTES; S1 medium + S4 low routed to backend-dev",
       "status": "active",
       "mode": "subagent",
       "agents": "security-reviewer",
-      "updated": "2026-12-24T22:42:12+00:00"
+      "updated": "2026-12-24T22:47:52+00:00"
     },
     "deploy": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "2fa9551",
-    "last_stage": "06-qa",
+    "last_commit": "ea1f782",
+    "last_stage": "08-defect-fixes",
     "pending_push": false,
-    "updated": "2026-12-24T22:41:36+00:00",
+    "updated": "2026-12-24T22:42:50+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -112,6 +112,12 @@
         "stage": "06-qa",
         "commit": "2fa9551",
         "message": "test(cinema-ticket): QA report, test matrix results and defect log (D1)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "08-defect-fixes",
+        "commit": "ea1f782",
+        "message": "fix(api): reject paying a hold after showtime start with 409 SHOWTIME_PAST (D1)\n\nContract v1.0.1 additive clarification; regression test added.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]

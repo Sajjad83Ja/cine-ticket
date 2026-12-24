@@ -32,3 +32,15 @@ legend with icon/pattern cues, VIP row marking, countdown and price formatting r
 clipped or overlapping text observed at 1280 px or 360 px.
 
 **No other defects found.**
+
+
+## Security defects
+
+Security review: 2026-12-25 (`docs/cinema-ticket/security-report.md`). Medium+ items needing code changes only.
+
+| ID | Severity | Title | Steps | Expected | Actual | Owner | Status |
+|----|----------|-------|-------|----------|--------|-------|--------|
+| S1 | medium | Out-of-range integer ids return `500 INTERNAL_ERROR` instead of 400 `VALIDATION_ERROR` | With a registered session: `POST /api/holds` body `{"showtime_id": 1000000000000000000000000000000, "seat_ids": ["R5-S5"]}`; or `GET /api/movies/1000000000000000000000000000000`; or `GET /api/showtimes/1000000000000000000000000000000` (guest OK) | `400 VALIDATION_ERROR` envelope (malformed input), no 500 | `500 {"error":{"code":"INTERNAL_ERROR","message":"Internal server error"}}`; server log: `OverflowError: Python int too large to convert to SQLite INTEGER` | backend-dev | open |
+
+- S1 evidence: `apps/api/app/schemas.py:70` (`CreateHoldRequest.showtime_id: int`, no upper bound); `apps/api/app/routers/movies.py:20` and `apps/api/app/routers/showtimes.py:15,31` only reject `< 1`. Fix: bound integer ids (e.g. `Field(ge=1, le=2**63 - 1)` or a smaller cap) so FastAPI's validation handler returns the 400 envelope; add regression tests for holds, movie detail and showtime detail.
+- Non-blocking hardening notes (S2–S7 in the security report: body size limit, per-IP throttle, security headers, `.gitignore` WAL patterns, `CT_COOKIE_SECURE=1` in production) are tracked in `docs/cinema-ticket/security-report.md`, not as defects.
