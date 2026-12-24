@@ -34,12 +34,12 @@
       "updated": "2026-12-24T19:40:00+00:00"
     },
     "testing": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 70,
+      "stage": "QA pass: 193/194 checks PASS, 1 defect D1 found, fixed, retested 13/13; pytest 44",
+      "status": "active",
+      "mode": "subagent",
+      "agents": "qa-tester",
+      "updated": "2026-12-24T22:41:30+00:00"
     },
     "security": {
       "percent": 0,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "f6dd116",
-    "last_stage": "04-backend",
+    "last_commit": "594f5b1",
+    "last_stage": "05-frontend",
     "pending_push": false,
-    "updated": "2026-12-24T18:54:13+00:00",
+    "updated": "2026-12-24T19:40:09+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -100,6 +100,12 @@
         "stage": "04-backend",
         "commit": "f6dd116",
         "message": "feat(api): FastAPI + SQLite backend with atomic seat locking and tests\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "05-frontend",
+        "commit": "594f5b1",
+        "message": "feat(web): Persian RTL React frontend with seat map, checkout and R3F hero\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
