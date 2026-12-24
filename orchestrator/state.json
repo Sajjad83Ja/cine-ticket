@@ -50,21 +50,21 @@
       "updated": "2026-12-24T23:00:55+00:00"
     },
     "deploy": {
-      "percent": 0,
-      "stage": "awaiting deploy approval (boxd.sh)",
-      "status": "todo",
-      "mode": null,
-      "agents": null,
-      "updated": "2026-12-24T23:03:02+00:00"
+      "percent": 100,
+      "stage": "live at https://cine-ticket.nyc.boxd.sh @ 3e2d970",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "deployer",
+      "updated": "2026-12-24T23:31:30+00:00"
     }
   },
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "039f1f0",
-    "last_stage": "09-final",
+    "last_commit": "3e2d970",
+    "last_stage": "final-record",
     "pending_push": false,
-    "updated": "2026-12-24T23:03:09+00:00",
+    "updated": "2026-12-24T23:04:44+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -137,13 +137,19 @@
         "commit": "039f1f0",
         "message": "docs: final report, QA/security results and run log\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
+      },
+      {
+        "stage": "final-record",
+        "commit": "3e2d970",
+        "message": "chore: final state record, mcp example, qa-tester visual-QA addendum\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
       }
     ]
   },
   "deploy": {
-    "url": null,
-    "commit": null,
-    "approved": false,
-    "updated": null
+    "url": "https://cine-ticket.nyc.boxd.sh",
+    "commit": "3e2d970",
+    "approved": true,
+    "updated": "2026-12-24T23:31:30+00:00"
   }
 }

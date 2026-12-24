@@ -136,3 +136,27 @@ Tests: `cd apps/api && uv run pytest -q -p no:warnings` · `cd apps/web && npm r
 - Live Blender scene: the 3d-specialist built in headless processes and did not reset or save
   the user's scene; a few unused orphan datablocks (`probe`, `volprobe`, `CompProbe`) were left
   in the unsaved default scene.
+
+## Deploy (approved by the user 2026-12-25)
+- Live URL: https://cine-ticket.nyc.boxd.sh · deployed commit `3e2d970` on `build/cinema-ticket`.
+- boxd machine `cine-ticket` (nyc region, 1 vCPU / 4 GiB, auto-standby 600 s); existing machines untouched.
+- Service: systemd user unit `cineticket.service` (enabled, linger on, Restart=always) running
+  `uvicorn app.main:app --host 0.0.0.0 --port 8000` behind the boxd HTTPS subdomain proxy
+  (0.0.0.0 bind is required for the proxy path; no firewall on the VM, app code unchanged).
+- Env: `CT_COOKIE_SECURE=1`, `CT_DB_PATH=/home/boxd/cine-ticket/apps/api/data/cineticket.db`,
+  `CT_WEB_DIST=/home/boxd/cine-ticket/apps/web/dist`. DB is persistent and gitignored; seeded
+  state after smoke cleanup: 0 users, 6 movies, 36 showtimes, 80 seats.
+- Live smoke (HTTPS): `/api/health` 200, `/` 200 `lang=fa dir=rtl` with CSP/HSTS/XFO headers,
+  `/api/movies` 200 (6), assets/hero.glb/posters/fonts 200, register 201 with
+  `Secure; HttpOnly; SameSite=Lax` cookie, hold 201 (600 s TTL), pay 201 with `CT-` ticket code,
+  `/api/bookings` lists it, seats become sold, re-pay 409 `HOLD_ALREADY_PAID`, bad login 401.
+  Coordinator re-verified health 200, home 200, 6 movies and security headers on the live URL.
+- Restart / logs: `boxd machine exec cine-ticket -- 'systemctl --user restart cineticket.service'`
+  · `boxd machine exec cine-ticket -- 'journalctl --user -u cineticket.service -n 100'`.
+- Rollback: fresh machine, no previous release. To move to another commit: in
+  `/home/boxd/cine-ticket` checkout the commit, `npm ci && npm run build` in `apps/web`,
+  `uv sync` + `uv run python -m app.seed` in `apps/api`, restart the unit. To take it down:
+  `systemctl --user stop cineticket.service` and `boxd machine stop cine-ticket` (do not destroy
+  without separate approval).
+- Caveat: after 10 min idle the machine enters auto-standby; a real browser wakes it normally,
+  while a plain `curl` from a non-browser may receive the org's browser check on the waking request.
