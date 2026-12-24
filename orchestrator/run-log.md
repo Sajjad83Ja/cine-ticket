@@ -90,3 +90,6 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-24 23:18 UTC SubagentStop: unknown
 - 2026-12-24 23:30 UTC SubagentStop: deployer
 - 2026-12-25 deploy: user approved; deployer agent deployed commit 3e2d970 (branch build/cinema-ticket) to boxd machine `cine-ticket` (nyc, 1 vCPU / 4 GiB) -> https://cine-ticket.nyc.boxd.sh. systemd user unit `cineticket.service`, uvicorn 0.0.0.0:8000 behind boxd HTTPS proxy, CT_COOKIE_SECURE=1, DB at /home/boxd/cine-ticket/apps/api/data/cineticket.db. Smoke: health 200, home 200 (fa/rtl + CSP/HSTS), 6 movies, register cookie Secure+HttpOnly+SameSite=Lax, hold 201 (600 s TTL), pay 201 (CT- code), bookings list, re-pay 409, seats sold; smoke data removed (0 users). Coordinator re-verified live: health 200, home 200, movies 6, security headers + HSTS present.
+- 2026-12-24T23:32:05+00:00 [10-deploy] 5d069fb on build/cinema-ticket (pushed): docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 3e2d970
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

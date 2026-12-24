@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "3e2d970",
-    "last_stage": "final-record",
+    "last_commit": "5d069fb",
+    "last_stage": "10-deploy",
     "pending_push": false,
-    "updated": "2026-12-24T23:04:44+00:00",
+    "updated": "2026-12-24T23:32:05+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -142,6 +142,12 @@
         "stage": "final-record",
         "commit": "3e2d970",
         "message": "chore: final state record, mcp example, qa-tester visual-QA addendum\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "10-deploy",
+        "commit": "5d069fb",
+        "message": "docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 3e2d970\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]
