@@ -27,11 +27,11 @@
     },
     "frontend": {
       "percent": 100,
-      "stage": "T1 3D hero + T11-T16 web app; typecheck/build ok",
+      "stage": "Hero redesign: film-archive shelf + dual theme, Blender hero removed; QA round 2 done; typecheck/build ok; 43 API tests pass",
       "status": "done",
-      "mode": "agent-team",
-      "agents": "backend-dev,frontend-dev,3d-specialist",
-      "updated": "2026-12-24T19:40:00+00:00"
+      "mode": "subagent",
+      "agents": "frontend-dev",
+      "updated": "2026-12-25T22:15:12+00:00"
     },
     "testing": {
       "percent": 100,
@@ -61,10 +61,10 @@
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "5d069fb",
-    "last_stage": "10-deploy",
+    "last_commit": "193b6d0",
+    "last_stage": "final-record",
     "pending_push": false,
-    "updated": "2026-12-24T23:32:05+00:00",
+    "updated": "2026-12-24T23:32:12+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -148,6 +148,12 @@
         "stage": "10-deploy",
         "commit": "5d069fb",
         "message": "docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 3e2d970\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "final-record",
+        "commit": "193b6d0",
+        "message": "chore: record deploy in state and run log\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
       }
     ]

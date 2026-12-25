@@ -30,7 +30,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: rgba(7, 7, 11, 0.82);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.1);
   border-block-end: 1px solid var(--line);
 }
@@ -63,7 +63,7 @@
   border-radius: 9px;
   background: linear-gradient(145deg, var(--red) 0%, var(--red-deep) 100%);
   color: var(--amber-bright);
-  box-shadow: inset 0 0 0 1px rgba(245, 182, 66, 0.35);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .brand__name {
@@ -115,6 +115,34 @@
 .nav-link--button {
   font-family: inherit;
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .nav-user {
@@ -200,7 +228,8 @@
 .btn--primary {
   background: linear-gradient(180deg, var(--amber-bright), var(--amber) 55%, var(--amber-deep));
   color: var(--amber-ink);
-  box-shadow: 0 10px 26px -14px rgba(245, 182, 66, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--accent) 80%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
 }
 
 .btn--primary:hover:not(:disabled) {
@@ -428,13 +457,13 @@
 .callout--info {
   border-color: var(--success-line);
   background: var(--success-bg);
-  color: #c6f1ec;
+  color: var(--success-ink);
 }
 
 .callout--error {
   border-color: var(--danger-line);
   background: var(--danger-bg);
-  color: #ffd0d8;
+  color: var(--danger-ink);
 }
 
 .callout__close {
@@ -450,7 +479,7 @@
 }
 
 .callout__close:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .seat-live {
@@ -517,8 +546,8 @@
   gap: 4px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(7, 7, 11, 0.82);
-  border: 1px solid rgba(245, 182, 66, 0.45);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--amber-bright);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -616,8 +645,8 @@
 }
 
 .rating-pill {
-  background: rgba(245, 182, 66, 0.12);
-  border: 1px solid rgba(245, 182, 66, 0.45);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--amber-bright);
 }
 
@@ -865,7 +894,7 @@
 .input:focus {
   outline: none;
   border-color: var(--amber);
-  box-shadow: 0 0 0 3px rgba(245, 182, 66, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .input[aria-invalid='true'] {
@@ -880,7 +909,7 @@
 .field__error,
 .form-error {
   font-size: var(--text-sm);
-  color: #ffc2cd;
+  color: var(--danger-ink);
   background: var(--danger-bg);
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-sm);
@@ -949,7 +978,7 @@
   min-width: 0;
   padding: clamp(0.75rem, 0.3rem + 2vw, 1.75rem);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--surface) 0%, #0b0b12 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
   border: 1px solid var(--line);
 }
 
@@ -967,7 +996,11 @@
   width: min(78%, 520px);
   height: 46px;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: linear-gradient(180deg, rgba(245, 182, 66, 0.55), rgba(245, 182, 66, 0.05));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    color-mix(in srgb, var(--accent) 5%, transparent)
+  );
   filter: blur(8px);
 }
 
@@ -979,8 +1012,8 @@
   height: 30px;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   border-block-start: 3px solid var(--amber-bright);
-  background: linear-gradient(180deg, rgba(255, 210, 122, 0.22), transparent 85%);
-  box-shadow: 0 -6px 28px rgba(245, 182, 66, 0.35);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-bright) 22%, transparent), transparent 85%);
+  box-shadow: 0 -6px 28px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .screen-indicator__label {
@@ -1056,7 +1089,7 @@
   place-items: center;
   color: var(--ink);
   background: var(--surface-3);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--line-strong);
+  box-shadow: inset 0 -3px 0 var(--seat-shadow), inset 0 0 0 1px var(--line-strong);
   transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease-out),
     box-shadow var(--dur-ui) var(--ease-out);
 }
@@ -1079,46 +1112,43 @@
 
 /* state: available */
 .seat--available {
-  background: linear-gradient(180deg, #262636 0%, #1c1c29 100%);
+  background: linear-gradient(180deg, var(--seat-avail-1) 0%, var(--seat-avail-2) 100%);
   color: var(--ink-soft);
 }
 
 .seat--available:hover {
-  background: linear-gradient(180deg, #33334a 0%, #25253a 100%);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 2px var(--amber);
+  background: linear-gradient(180deg, var(--seat-avail-hover-1) 0%, var(--seat-avail-hover-2) 100%);
+  box-shadow: inset 0 -3px 0 var(--seat-shadow), inset 0 0 0 2px var(--amber);
 }
 
 /* state: selected */
 .seat--selected {
   background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 60%, var(--amber-deep) 100%);
   color: var(--amber-ink);
-  box-shadow: inset 0 -3px 0 rgba(120, 70, 0, 0.55), 0 0 0 2px rgba(255, 210, 122, 0.55),
-    0 6px 16px -8px rgba(245, 182, 66, 0.8);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--accent-deep) 60%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--accent-bright) 55%, transparent),
+    0 6px 16px -8px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 
 /* state: held by someone else — diagonal hatching (non-color cue) */
 .seat--held {
-  background-color: #2b2233;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(214, 209, 200, 0.16) 0 3px,
-    transparent 3px 7px
-  );
+  background-color: var(--seat-held-bg);
+  background-image: repeating-linear-gradient(-45deg, var(--seat-held-stripe) 0 3px, transparent 3px 7px);
   color: var(--ink-muted);
-  box-shadow: inset 0 0 0 1px #5b4e6e;
+  box-shadow: inset 0 0 0 1px var(--seat-held-line);
 }
 
 /* state: held by me — teal outline + lock glyph */
 .seat--mine {
-  background: linear-gradient(180deg, #163c3b 0%, #0f2c2b 100%);
+  background: linear-gradient(180deg, var(--seat-mine-1) 0%, var(--seat-mine-2) 100%);
   color: var(--teal);
-  box-shadow: inset 0 0 0 2px var(--teal), inset 0 -3px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 0 2px var(--teal), inset 0 -3px 0 var(--seat-shadow);
 }
 
-/* state: sold — dark with cross glyph and dotted outline */
+/* state: sold — dotted outline */
 .seat--sold {
-  background-color: #121218;
-  background-image: radial-gradient(rgba(166, 162, 182, 0.22) 1px, transparent 1px);
+  background-color: var(--seat-sold-bg);
+  background-image: radial-gradient(var(--seat-sold-dot) 1px, transparent 1px);
   background-size: 5px 5px;
   color: var(--ink-faint);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -1198,9 +1228,9 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(179, 18, 46, 0.22);
-  border: 1px solid var(--red-bright);
-  color: #ffb3c0;
+  background: color-mix(in srgb, var(--danger-ink) 14%, transparent);
+  border: 1px solid var(--danger-line);
+  color: var(--danger-ink);
   font-weight: 700;
   font-size: 0.65rem;
 }
@@ -1305,9 +1335,9 @@
   display: inline-block;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(179, 18, 46, 0.25);
-  border: 1px solid var(--red-bright);
-  color: #ffb3c0;
+  background: color-mix(in srgb, var(--danger-ink) 14%, transparent);
+  border: 1px solid var(--danger-line);
+  color: var(--danger-ink);
   font-size: 0.6rem;
   font-weight: 700;
 }

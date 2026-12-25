@@ -28,7 +28,12 @@ export function Home() {
   return (
     <>
       <div className="page-shell page-shell--wide">
-        <Hero />
+        <Hero
+          movies={movies}
+          loading={movies === null && !error}
+          error={error}
+          onRetry={() => setAttempt((n) => n + 1)}
+        />
       </div>
 
       <section className="page-shell section" id="movies" aria-labelledby="movies-heading">

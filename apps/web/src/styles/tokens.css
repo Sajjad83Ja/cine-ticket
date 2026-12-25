@@ -1,5 +1,6 @@
-/* CineTicket — dark cinematic system.
-   One family (Vazirmatn, self-hosted), warm amber + deep screen red on near-black.
+/* CineTicket — dual theme.
+   Dark (default): warm cinematic near-black, projector coral + verdigris.
+   Light: archival paper.
    The memorable device: the ticket stub (perforation + notches) used for
    selection summaries, checkout and the booking confirmation. */
 
@@ -12,46 +13,120 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Markazi Text';
+  src: url('/fonts/markazi/markazi-text-arabic-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+
+@font-face {
+  font-family: 'Markazi Text';
+  src: url('/fonts/markazi/markazi-text-arabic-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+
+@font-face {
+  font-family: 'Markazi Text';
+  src: url('/fonts/markazi/markazi-text-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+
+@font-face {
+  font-family: 'Markazi Text';
+  src: url('/fonts/markazi/markazi-text-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2010-2027;
+}
+
+@font-face {
+  font-family: 'Markazi Text';
+  src: url('/fonts/markazi/markazi-text-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2010-2027;
+}
+
 :root {
   color-scheme: dark;
 
   /* Surfaces */
-  --bg: #07070b;
-  --bg-glow: #0c0c14;
-  --surface: #101018;
-  --surface-2: #16161f;
-  --surface-3: #1d1d29;
-  --line: #2a2a38;
-  --line-strong: #3d3d50;
+  --bg: #14110E;
+  --bg-elev: #1B1713;
+  --bg-glow: var(--bg-elev);
+  --surface: #221C17;
+  --surface-2: #2B241D;
+  --surface-3: #2E261F;
+  --line: #3B3228;
+  --line-strong: #56493A;
 
   /* Ink */
-  --ink: #f5f0e6;
-  --ink-soft: #d6d1c8;
-  --ink-muted: #a6a2b6;
-  --ink-faint: #7d7a90;
+  --ink: #F5EFE4;
+  --ink-soft: #D9CFC0;
+  --ink-muted: #B6AA98;
+  --ink-faint: #8F8271;
 
-  /* Accent: projector amber */
-  --amber: #f5b642;
-  --amber-bright: #ffd27a;
-  --amber-deep: #c98a1c;
-  --amber-ink: #1a1204;
+  /* Accent: projector coral */
+  --accent: #E0603F;
+  --accent-bright: #F07A5B;
+  --accent-deep: #A53A24;
+  --accent-ink: #1B0C07;
 
-  /* Cinema red (VIP, curtain, danger accents) */
-  --red: #b3122e;
-  --red-bright: #e23450;
-  --red-deep: #6d0b1c;
+  /* Verdigris (holds, success) */
+  --verdigris: #74B8AC;
+  --verdigris-ink: #06201C;
 
-  /* Screen teal (my hold, focus ring on dark) */
-  --teal: #2fd6c9;
-  --teal-ink: #04201e;
+  /* Ticket paper */
+  --label-paper: #E8DCC6;
+  --label-ink: #1E1711;
+  --scrim: rgba(8, 6, 4, 0.62);
 
-  --danger-bg: #2a0c13;
-  --danger-line: #7a1a2c;
-  --success-bg: #0d2422;
-  --success-line: #1f6a62;
+  /* Legacy aliases (kept for existing components) */
+  --amber: var(--accent);
+  --amber-bright: var(--accent-bright);
+  --amber-deep: var(--accent-deep);
+  --amber-ink: var(--accent-ink);
+  --red: var(--accent-deep);
+  --red-bright: var(--accent-bright);
+  --red-deep: var(--accent-deep);
+  --teal: var(--verdigris);
+  --teal-ink: var(--verdigris-ink);
+
+  --danger-bg: #2A1210;
+  --danger-line: #7A2A1E;
+  --danger-ink: #FFD5CB;
+  --success-bg: #0E2622;
+  --success-line: #23594F;
+  --success-ink: #CDEFE7;
+
+  /* Seat map */
+  --seat-avail-1: #262636;
+  --seat-avail-2: #1C1C29;
+  --seat-avail-hover-1: #33334A;
+  --seat-avail-hover-2: #25253A;
+  --seat-held-bg: #2B2233;
+  --seat-held-line: #5B4E6E;
+  --seat-held-stripe: rgba(214, 209, 200, 0.16);
+  --seat-mine-1: #163C3B;
+  --seat-mine-2: #0F2C2B;
+  --seat-sold-bg: #121218;
+  --seat-sold-dot: rgba(166, 162, 182, 0.22);
+  --seat-shadow: rgba(0, 0, 0, 0.45);
 
   /* Type */
   --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Markazi Text', 'Vazirmatn', serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -83,7 +158,65 @@
   --dur-ui: 200ms;
 
   --shadow-soft: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--amber-bright);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-bright);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #F2ECE1;
+  --bg-elev: #F8F3EA;
+  --bg-glow: var(--bg-elev);
+  --surface: #FCF9F3;
+  --surface-2: #ECE4D6;
+  --surface-3: #E2D8C7;
+  --line: #D6C9B6;
+  --line-strong: #B2A38C;
+
+  /* Ink */
+  --ink: #1E1914;
+  --ink-soft: #3B332A;
+  --ink-muted: #5E5447;
+  --ink-faint: #6F6353;
+
+  /* Accent */
+  --accent: #A6301D;
+  --accent-bright: #B23A24;
+  --accent-deep: #7D2214;
+  --accent-ink: #FFF8F0;
+
+  /* Verdigris */
+  --verdigris: #1C6960;
+  --verdigris-ink: #F1FBF8;
+
+  /* Ticket paper */
+  --label-paper: #E8DCC6;
+  --label-ink: #1E1711;
+  --scrim: rgba(30, 24, 18, 0.42);
+
+  --danger-bg: #F7E1DB;
+  --danger-line: #C0654F;
+  --danger-ink: #7A1E10;
+  --success-bg: #DCEFE9;
+  --success-line: #4C8F82;
+  --success-ink: #0E3A33;
+
+  /* Seat map */
+  --seat-avail-1: #EFE7DA;
+  --seat-avail-2: #E6DBC9;
+  --seat-avail-hover-1: #E4D8C4;
+  --seat-avail-hover-2: #DCCFBA;
+  --seat-held-bg: #E3D9E8;
+  --seat-held-line: #A895B8;
+  --seat-held-stripe: rgba(60, 45, 70, 0.25);
+  --seat-mine-1: #D3EAE5;
+  --seat-mine-2: #C2E0DA;
+  --seat-sold-bg: #E9E1D4;
+  --seat-sold-dot: rgba(90, 80, 70, 0.3);
+  --seat-shadow: rgba(60, 45, 30, 0.18);
+
+  --shadow-soft: 0 18px 40px -24px rgba(60, 45, 30, 0.35);
 }
 
 *,
@@ -116,13 +249,19 @@ body {
   line-height: 1.75;
   color: var(--ink);
   background:
-    radial-gradient(1100px 520px at 85% -10%, rgba(245, 182, 66, 0.07), transparent 60%),
-    radial-gradient(900px 480px at 8% 0%, rgba(179, 18, 46, 0.09), transparent 60%),
+    radial-gradient(1100px 520px at 85% -10%, rgba(224, 96, 63, 0.06), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   font-feature-settings: 'ss01';
   overflow-x: hidden;
   overflow-x: clip;
+}
+
+:root[data-theme='light'] body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(166, 48, 29, 0.05), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 #root {
@@ -178,12 +317,12 @@ button:disabled {
 }
 
 ::selection {
-  background: var(--amber);
-  color: var(--amber-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-bright);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -191,7 +330,8 @@ button:disabled {
 .icon-btn:focus-visible,
 .btn:focus-visible,
 .seat:focus-visible,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.theme-toggle:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
