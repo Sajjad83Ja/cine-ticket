@@ -121,3 +121,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 2026-12-25 21:11 UTC SubagentStop: unknown
 - 2026-12-25 21:39 UTC SubagentStop: frontend-dev
 - 2026-12-25 21:46 UTC SubagentStop: unknown
+- 2026-12-25T22:16:20+00:00 [11-hero-redesign] 6c17e85 on build/cinema-ticket (pushed): feat(web): film-archive shelf hero + warm dual theme; remove Blender hero
+
+- Hero.tsx/hero.css rebuilt: 3D shelf of clothbound cases, active cover, disc slide + spin, inline details panel (desktop) / bottom sheet (mobile)
+- Theme system (dark espresso / light archival paper) with header toggle and persistence; tokens for all colours
+- Markazi Text display font self-hosted (OFL); three/R3F/drei removed with Hero3D and hero.glb
+- Docs: hero-art-direction.md, THIRD_PARTY.md; Playwright screenshot rounds + probes
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+- 2026-12-26 redeploy (user request via /boxd-cli): live https://cine-ticket.nyc.boxd.sh now serves commit 6c17e85 (hero redesign). Machine cine-ticket: git merge --ff-only origin/build/cinema-ticket, npm ci + npm run build in apps/web, systemctl --user restart cineticket.service. API untouched since 3e2d970. Live smoke: index assets index-BZ0KwdeJ.css / index-YJNazVTd.js, /api/health 200, /api/movies 200, Markazi font 200, Playwright checks (closed no digits, open details, Escape, ArrowLeft, theme toggle, mobile sheet, no overflow 1440/390) pass.

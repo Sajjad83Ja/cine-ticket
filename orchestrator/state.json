@@ -51,20 +51,20 @@
     },
     "deploy": {
       "percent": 100,
-      "stage": "live at https://cine-ticket.nyc.boxd.sh @ 3e2d970",
+      "stage": "live at https://cine-ticket.nyc.boxd.sh @ 6c17e85 (hero redesign)",
       "status": "done",
       "mode": "subagent",
       "agents": "deployer",
-      "updated": "2026-12-24T23:31:30+00:00"
+      "updated": "2026-12-25T22:21:26+00:00"
     }
   },
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": "193b6d0",
-    "last_stage": "final-record",
+    "last_commit": "6c17e85",
+    "last_stage": "11-hero-redesign",
     "pending_push": false,
-    "updated": "2026-12-24T23:32:12+00:00",
+    "updated": "2026-12-25T22:16:20+00:00",
     "checkpoints": [
       {
         "stage": "01-intake",
@@ -155,13 +155,20 @@
         "commit": "193b6d0",
         "message": "chore: record deploy in state and run log\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
         "pushed": true
+      },
+      {
+        "stage": "11-hero-redesign",
+        "commit": "6c17e85",
+        "message": "feat(web): film-archive shelf hero + warm dual theme; remove Blender hero\n\n- Hero.tsx/hero.css rebuilt: 3D shelf of clothbound cases, active cover, disc slide + spin, inline details panel (desktop) / bottom sheet (mobile)\n- Theme system (dark espresso / light archival paper) with header toggle and persistence; tokens for all colours\n- Markazi Text display font self-hosted (OFL); three/R3F/drei removed with Hero3D and hero.glb\n- Docs: hero-art-direction.md, THIRD_PARTY.md; Playwright screenshot rounds + probes\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
       }
     ]
   },
   "deploy": {
     "url": "https://cine-ticket.nyc.boxd.sh",
-    "commit": "3e2d970",
+    "commit": "6c17e85",
     "approved": true,
-    "updated": "2026-12-24T23:31:30+00:00"
+    "updated": "2026-12-25T22:21:26+00:00",
+    "note": "Redeployed hero redesign (user requested /boxd-cli) on existing machine cine-ticket; API unchanged since 3e2d970; web rebuilt on machine."
   }
 }
