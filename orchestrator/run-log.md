@@ -131,3 +131,8 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 - 2026-12-26 redeploy (user request via /boxd-cli): live https://cine-ticket.nyc.boxd.sh now serves commit 6c17e85 (hero redesign). Machine cine-ticket: git merge --ff-only origin/build/cinema-ticket, npm ci + npm run build in apps/web, systemctl --user restart cineticket.service. API untouched since 3e2d970. Live smoke: index assets index-BZ0KwdeJ.css / index-YJNazVTd.js, /api/health 200, /api/movies 200, Markazi font 200, Playwright checks (closed no digits, open details, Escape, ArrowLeft, theme toggle, mobile sheet, no overflow 1440/390) pass.
+- 2026-12-25T22:21:56+00:00 [12-redeploy] 724ba8b on build/cinema-ticket (pushed): docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 6c17e85 (hero redesign)
+
+Redeployed on existing boxd machine cine-ticket: fast-forwarded to 6c17e85, rebuilt apps/web on the machine, restarted cineticket.service. API unchanged since 3e2d970. Live smoke verified.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
