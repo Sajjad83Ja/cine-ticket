@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Last Projection poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07070b"/><stop offset=".5" stop-color="#10101a"/><stop offset="1" stop-color="#07070b"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset="1" stop-color="#f5b642" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#f5b642"/><stop offset="1" stop-color="#b3122e"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#b3122e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="392" y="120" width="160" height="300" rx="10" fill="#151520" stroke="#f5b642" stroke-width="3"/>
+  <rect x="410" y="140" width="124" height="256" rx="6" fill="url(#screen)" opacity=".85"/>
+  <circle cx="472" cy="268" r="46" fill="#07070b" opacity=".55"/>
+  <path d="M140 300L410 190v220L140 340z" fill="url(#beam)" opacity=".55"/>
+  <g transform="translate(108 330)">
+    <rect x="-62" y="-60" width="124" height="132" rx="14" fill="#141420" stroke="#f5b642" stroke-width="3"/>
+    <circle cx="0" cy="6" r="34" fill="url(#lens)"/>
+    <circle cx="0" cy="6" r="14" fill="#fff3d6" opacity=".85"/>
+    <rect x="-40" y="-104" width="80" height="44" rx="10" fill="#1a1a28" stroke="#2fd6c9" stroke-width="2"/>
+    <path d="M-62 72h124v24a8 8 0 0 1-8 8h-108a8 8 0 0 1-8-8z" fill="#0c0c14" stroke="#f5b642" stroke-width="2"/>
+  </g>
+  <g stroke="#2fd6c9" stroke-width="1.4" opacity=".55" fill="none">
+    <circle cx="108" cy="336" r="88" stroke-dasharray="6 10"/>
+    <path d="M60 500h420M40 540h460" stroke-dasharray="2 8"/>
+  </g>
+  <path d="M0 620c140-26 300-26 600 0v280H0z" fill="#0a0a12"/>
+  <g fill="#f5b642" opacity=".7">
+    <rect x="100" y="660" width="400" height="3"/>
+    <rect x="140" y="680" width="320" height="2" opacity=".6"/>
+  </g>
+  <text x="300" y="784" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="60" font-weight="800" fill="#f5f0e6">آخرین نمایش</text>
+  <text x="300" y="826" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" fill="#f5b642" letter-spacing="2">THE LAST PROJECTION</text>
+</svg>

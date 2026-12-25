@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Salt and Star poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0d16"/><stop offset=".5" stop-color="#12202a"/><stop offset="1" stop-color="#07070b"/>
+    </linearGradient>
+    <linearGradient id="salt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8e3d6"/><stop offset="1" stop-color="#5c6a73"/>
+    </linearGradient>
+    <radialGradient id="star" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6dd"/><stop offset=".4" stop-color="#f5b642"/><stop offset="1" stop-color="#f5b642" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="260" r="150" fill="url(#star)" opacity=".75"/>
+  <path d="M300 150l22 74 76 2-62 44 24 74-60-44-60 44 24-74-62-44 76-2z" fill="#f5b642"/>
+  <g fill="none" stroke="#2fd6c9" stroke-width="1.4" opacity=".5">
+    <circle cx="300" cy="260" r="190"/><circle cx="300" cy="260" r="230" stroke-dasharray="4 10"/>
+  </g>
+  <path d="M0 560c100-40 200-36 300 8 100-44 200-48 300-8v340H0z" fill="url(#salt)" opacity=".92"/>
+  <path d="M0 600c100-30 200-26 300 14 100-40 200-44 300-14v300H0z" fill="#0a0c12"/>
+  <g fill="#f5f0e6" opacity=".85">
+    <path d="M90 690l10-22 10 22-10 22z"/><path d="M480 650l8-18 8 18-8 18z"/>
+    <path d="M150 760l6-14 6 14-6 14z"/><path d="M420 800l9-20 9 20-9 20z"/>
+  </g>
+  <g stroke="#f5b642" stroke-width="2" opacity=".7" fill="none">
+    <path d="M60 640c80-24 150-20 220 4M320 644c70-22 140-26 220-4"/>
+  </g>
+  <text x="300" y="786" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="66" font-weight="800" fill="#f5f0e6">نمک و ستاره</text>
+  <text x="300" y="828" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" fill="#2fd6c9" letter-spacing="2">SALT AND STAR</text>
+</svg>

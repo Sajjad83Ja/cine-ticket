@@ -1,0 +1,1095 @@
+# CineTicket API — FROZEN CONTRACT v1.0.1 (2026-12-25)
+# Status: approved at Gate 2 (v1.0.0) and in force. Both backend-dev and frontend-dev build against this file.
+# Change control: after approval, any change requires the architect + coordinator gate and a version
+# note below. Do not add endpoints outside the MVP list.
+# Version notes: v1.0.0 — initial frozen contract (Gate 2 submission).
+#                v1.0.1 — additive clarification (coordinator gate, defect D1): POST /api/holds/{id}/pay
+#                         returns 409 SHOWTIME_PAST when the showtime has already started (AC-08);
+#                         no new endpoints, fields, or error codes.
+openapi: 3.1.0
+info:
+  title: CineTicket API
+  version: 1.0.1
+  description: |
+    Persian RTL cinema ticket booking (fictional data, simulated payment).
+    Conventions:
+    - All timestamps are ISO-8601 UTC strings `YYYY-MM-DDTHH:MM:SSZ`.
+    - Money is an integer in Toman. Tier prices come from the server (standard 120000, vip 180000).
+    - Seat ids are labels `R{row}-S{seat}` without zero padding, rows 1-8, seats 1-10 (e.g. `R3-S7`).
+    - Auth uses the HttpOnly cookie `ct_session` (SameSite=Lax; Secure in production).
+      Mutating requests send `Content-Type: application/json`. No CSRF token; no CORS.
+    - Every non-2xx response uses the Error envelope (`code` is for clients, `message` is English
+      diagnostic text and is never shown to users; the frontend maps `code` to Persian copy).
+    - Hold TTL is 600 seconds. A hold is active while `status == "active"` and `expires_at > now`.
+    - Seat state is `available | held | sold` (`held` = unexpired hold by anyone).
+  license:
+    name: Internal project
+servers:
+  - url: http://127.0.0.1:8000
+    description: Local API (production single origin serves apps/web/dist as well)
+tags:
+  - name: health
+  - name: catalog
+  - name: auth
+  - name: holds
+  - name: bookings
+
+paths:
+  /api/health:
+    get:
+      tags: [health]
+      operationId: getHealth
+      summary: Liveness check
+      responses:
+        '200':
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [ok]}
+              example: {status: ok}
+
+  /api/movies:
+    get:
+      tags: [catalog]
+      operationId: listMovies
+      summary: List all movies (guest allowed)
+      description: Seeded fictional movies, ordered by id. Empty array when nothing is seeded.
+      responses:
+        '200':
+          description: Movie list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [movies]
+                properties:
+                  movies:
+                    type: array
+                    items: {$ref: '#/components/schemas/MovieSummary'}
+              example:
+                movies:
+                  - id: 1
+                    slug: neon-harbor
+                    title: "بندر نئون"
+                    genre: "درام"
+                    duration_minutes: 118
+                    rating: 4.6
+                    poster_url: /posters/neon-harbor.svg
+                  - id: 2
+                    slug: paper-moons
+                    title: "ماه‌های کاغذی"
+                    genre: "علمی-تخیلی"
+                    duration_minutes: 104
+                    rating: 4.2
+                    poster_url: /posters/paper-moons.svg
+
+  /api/movies/{movie_id}:
+    get:
+      tags: [catalog]
+      operationId: getMovie
+      summary: Movie detail with upcoming showtimes (guest allowed)
+      parameters:
+        - name: movie_id
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Movie detail
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MovieDetail'}
+              example:
+                id: 1
+                slug: neon-harbor
+                title: "بندر نئون"
+                synopsis: "داستان یک تعمیرکار رادیو در بندری بارانی که پیامی از سال ۱۹۷۹ دریافت می‌کند."
+                director: "مریم آذر"
+                cast: ["سامان راد", "نیلوفر کیانی", "آرش توکلی"]
+                genre: "درام"
+                duration_minutes: 118
+                rating: 4.6
+                poster_url: /posters/neon-harbor.svg
+                upcoming_showtimes:
+                  - id: 11
+                    movie_id: 1
+                    hall: "سالن اصلی"
+                    starts_at: "2026-12-25T14:30:00Z"
+                    is_past: false
+                    total_seats: 80
+                    available_seats: 64
+                    held_seats: 4
+                    sold_seats: 12
+                    price_min: 120000
+                    price_max: 180000
+        '400':
+          description: Invalid movie id (non-integer)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: "movie_id must be a positive integer"
+                  details: {}
+        '404':
+          description: Movie not found
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Movie not found"
+                  details: {}
+
+  /api/showtimes/{showtime_id}:
+    get:
+      tags: [catalog]
+      operationId: getShowtime
+      summary: Showtime detail with seat availability (guest allowed)
+      parameters:
+        - name: showtime_id
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Showtime detail
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ShowtimeDetail'}
+              example:
+                id: 11
+                movie_id: 1
+                movie_title: "بندر نئون"
+                movie_poster_url: /posters/neon-harbor.svg
+                hall: "سالن اصلی"
+                starts_at: "2026-12-25T14:30:00Z"
+                is_past: false
+                total_seats: 80
+                available_seats: 64
+                held_seats: 4
+                sold_seats: 12
+                price_min: 120000
+                price_max: 180000
+        '400':
+          description: Invalid showtime id
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '404':
+          description: Showtime not found
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Showtime not found"
+                  details: {}
+
+  /api/showtimes/{showtime_id}/seats:
+    get:
+      tags: [catalog]
+      operationId: getShowtimeSeats
+      summary: Seat map state for a showtime (guest allowed; used for 5 s polling)
+      description: |
+        Returns all 80 seats with effective state. `held` includes only unexpired holds.
+        If the request carries a valid session cookie, seats locked by that user have
+        `held_by_me: true` and carry the hold id so the UI can resume checkout. For guests
+        `held_by_me` is false and `hold_id` is null. Past showtimes still return 200 with
+        `is_past: true`; creating a hold for them fails with SHOWTIME_PAST.
+      parameters:
+        - name: showtime_id
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Seat map
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SeatMap'}
+              example:
+                showtime:
+                  id: 11
+                  movie_id: 1
+                  movie_title: "بندر نئون"
+                  movie_poster_url: /posters/neon-harbor.svg
+                  hall: "سالن اصلی"
+                  starts_at: "2026-12-25T14:30:00Z"
+                  is_past: false
+                  total_seats: 80
+                  available_seats: 64
+                  held_seats: 4
+                  sold_seats: 12
+                  price_min: 120000
+                  price_max: 180000
+                server_time: "2026-12-25T13:59:50Z"
+                rows: 8
+                seats_per_row: 10
+                seats:
+                  - {seat_id: "R1-S1", row: 1, seat: 1, tier: standard, price: 120000, state: available, held_by_me: false, hold_id: null}
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000, state: held, held_by_me: true, hold_id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000, state: sold, held_by_me: false, hold_id: null}
+        '400':
+          description: Invalid showtime id
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '404':
+          description: Showtime not found
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+
+  /api/auth/register:
+    post:
+      tags: [auth]
+      operationId: register
+      summary: Create an account and start a session (auto-login)
+      description: |
+        Email is normalized (trimmed, lowercased) and must be unique. Password 8..128 chars,
+        stored only as an argon2id hash. On success sets the `ct_session` cookie.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RegisterRequest'}
+            example:
+              display_name: "سارا محمدی"
+              email: "sara@example.com"
+              password: "example-password-1"
+      responses:
+        '201':
+          description: Account created and logged in; cookie set
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              description: "ct_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800[; Secure]"
+            Cache-Control:
+              schema: {type: string}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user: {$ref: '#/components/schemas/User'}
+              example:
+                user: {id: 4, display_name: "سارا محمدی", email: "sara@example.com"}
+        '400':
+          description: Validation error (bad email, short password, empty name)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: "password must be at least 8 characters"
+                  details: {field: password}
+        '409':
+          description: Email already registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: EMAIL_TAKEN
+                  message: "Email is already registered"
+                  details: {}
+
+  /api/auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Log in and start a session
+      description: |
+        Wrong email or wrong password both return 401 INVALID_CREDENTIALS with the same
+        generic message. Sets the `ct_session` cookie on success. After 10 failures for the
+        same normalized email within 10 minutes, returns 429 RATE_LIMITED.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LoginRequest'}
+            example:
+              email: "sara@example.com"
+              password: "example-password-1"
+      responses:
+        '200':
+          description: Logged in; cookie set
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              description: "ct_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800[; Secure]"
+            Cache-Control:
+              schema: {type: string}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user: {$ref: '#/components/schemas/User'}
+              example:
+                user: {id: 4, display_name: "سارا محمدی", email: "sara@example.com"}
+        '400':
+          description: Validation error (missing/malformed fields)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '401':
+          description: Invalid credentials (generic)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: INVALID_CREDENTIALS
+                  message: "Invalid email or password"
+                  details: {}
+        '429':
+          description: Too many failed attempts for this email; retry later
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: RATE_LIMITED
+                  message: "Too many failed login attempts; try again later"
+                  details: {retry_after_seconds: 412}
+
+  /api/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: Invalidate the current session and clear the cookie (idempotent)
+      description: Requires no request body. Deletes the server-side session for the presented token.
+      responses:
+        '204':
+          description: Session invalidated (also returned when already logged out); cookie cleared
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              description: "ct_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0"
+
+  /api/auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: Current user
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user: {$ref: '#/components/schemas/User'}
+              example:
+                user: {id: 4, display_name: "سارا محمدی", email: "sara@example.com"}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+
+  /api/holds:
+    post:
+      tags: [holds]
+      operationId: createHold
+      summary: Create an all-or-nothing 10-minute hold for 1..6 seats
+      description: |
+        Requires a session. All-or-nothing: if any requested seat is sold, held (by anyone,
+        including the caller), or unknown, no seats are held and 409 SEAT_TAKEN is returned
+        with the conflicting seat ids. The server computes the total from seat prices.
+        `expires_at` is exactly 600 seconds after `created_at`. A request with more than 6
+        seat ids returns 409 HOLD_LIMIT_EXCEEDED; a past showtime returns 409 SHOWTIME_PAST.
+        Seats already locked by the same user still conflict (no duplicate holds).
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CreateHoldRequest'}
+            example:
+              showtime_id: 11
+              seat_ids: ["R3-S7", "R7-S2"]
+      responses:
+        '201':
+          description: Hold created
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Hold'}
+              example:
+                id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"
+                showtime_id: 11
+                status: active
+                created_at: "2026-12-25T13:59:50Z"
+                expires_at: "2026-12-25T14:09:50Z"
+                total: 300000
+                seats:
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+                booking_id: null
+        '400':
+          description: Validation error (missing fields, empty or duplicate seat ids, unknown seat format)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: "seat_ids must contain 1 to 6 unique seat ids"
+                  details: {}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          description: Showtime not found
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Showtime not found"
+                  details: {}
+        '409':
+          description: Seat conflict, seat limit, or past showtime
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                seat_taken:
+                  summary: One or more seats are sold or held by someone else
+                  value:
+                    error:
+                      code: SEAT_TAKEN
+                      message: "One or more seats are no longer available"
+                      details: {conflicting_seats: ["R7-S2"]}
+                hold_limit:
+                  summary: More than 6 seats requested
+                  value:
+                    error:
+                      code: HOLD_LIMIT_EXCEEDED
+                      message: "At most 6 seats can be held"
+                      details: {requested_seats: 7, max_seats: 6}
+                showtime_past:
+                  summary: Showtime already started
+                  value:
+                    error:
+                      code: SHOWTIME_PAST
+                      message: "This showtime has already started"
+                      details: {showtime_id: 11}
+
+  /api/holds/{hold_id}:
+    get:
+      tags: [holds]
+      operationId: getHold
+      summary: Get the caller's hold (effective status)
+      description: |
+        Owner only (others get 404). Effective status is `expired` when the stored status is
+        `active` and `expires_at <= now`, even before the background sweep has run.
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: hold_id
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[0-9a-f]{32}$'}
+      responses:
+        '200':
+          description: Hold
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Hold'}
+              example:
+                id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"
+                showtime_id: 11
+                status: active
+                created_at: "2026-12-25T13:59:50Z"
+                expires_at: "2026-12-25T14:09:50Z"
+                total: 300000
+                seats:
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+                booking_id: null
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          description: Hold not found or not owned by the caller
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Hold not found"
+                  details: {}
+    delete:
+      tags: [holds]
+      operationId: releaseHold
+      summary: Cancel the caller's hold and release its seats immediately
+      description: |
+        Owner only (others get 404). Idempotent: releasing an already released, expired, or
+        failed hold returns 200 with its current status. A paid hold cannot be released and
+        returns 409 HOLD_ALREADY_PAID.
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: hold_id
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[0-9a-f]{32}$'}
+      responses:
+        '200':
+          description: Hold after release (or its current non-active status)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Hold'}
+              example:
+                id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"
+                showtime_id: 11
+                status: released
+                created_at: "2026-12-25T13:59:50Z"
+                expires_at: "2026-12-25T14:09:50Z"
+                total: 300000
+                seats:
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+                booking_id: null
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          description: Hold not found or not owned by the caller
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '409':
+          description: Hold is already paid; use GET /api/bookings/{booking_id}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: HOLD_ALREADY_PAID
+                  message: "Hold is already paid"
+                  details: {booking_id: "3b8e5c1d9a4f4e2b8c7d6a5f4e3d2c1b"}
+
+  /api/holds/{hold_id}/pay:
+    post:
+      tags: [holds]
+      operationId: payHold
+      summary: Pay a hold (simulated) and convert it into a confirmed booking
+      description: |
+        Owner only (others get 404). No card data is accepted. The optional request flag
+        `simulate_failure` is the frozen test hook: when it is `true` the payment fails
+        deterministically (402 PAYMENT_FAILED) and all seats of the hold are released
+        immediately; when absent or `false` the payment succeeds inside one transaction.
+        Paying an expired hold returns 409 HOLD_EXPIRED and changes nothing. Paying an
+        already-paid hold returns 409 HOLD_ALREADY_PAID with the existing booking id and
+        never creates a second booking (idempotent rejection). Paying after the showtime has
+        started returns 409 SHOWTIME_PAST, releases the hold's seats, and creates no booking
+        (AC-08). On success the hold's seats
+        become a confirmed booking with a unique ticket code (`CT-` + 6 uppercase
+        alphanumerics from the unambiguous set A-Z minus I,O plus 2-9).
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: hold_id
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[0-9a-f]{32}$'}
+      requestBody:
+        required: false
+        description: Optional body; an empty body or `{}` means a normal (successful) payment.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PayRequest'}
+            example: {simulate_failure: false}
+      responses:
+        '201':
+          description: Booking confirmed
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Booking'}
+              example:
+                id: "3b8e5c1d9a4f4e2b8c7d6a5f4e3d2c1b"
+                ticket_code: "CT-7K2M9Q"
+                status: confirmed
+                created_at: "2026-12-25T14:02:11Z"
+                total: 300000
+                movie: {id: 1, title: "بندر نئون", poster_url: /posters/neon-harbor.svg}
+                showtime: {id: 11, hall: "سالن اصلی", starts_at: "2026-12-25T14:30:00Z"}
+                seats:
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+        '400':
+          description: Validation error (e.g. simulate_failure is not a boolean)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: VALIDATION_ERROR
+                  message: "simulate_failure must be a boolean"
+                  details: {field: simulate_failure}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '402':
+          description: Simulated payment failure; hold failed and its seats released
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: PAYMENT_FAILED
+                  message: "Payment failed; seats were released"
+                  details:
+                    hold_id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"
+                    released_seats: ["R3-S7", "R7-S2"]
+        '404':
+          description: Hold not found or not owned by the caller
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Hold not found"
+                  details: {}
+        '409':
+          description: Hold expired, already paid, seat conflict, seat limit, or showtime already started
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                showtime_past:
+                  summary: Showtime already started; seats released, no booking
+                  value:
+                    error:
+                      code: SHOWTIME_PAST
+                      message: "This showtime has already started"
+                      details: {showtime_id: 11}
+                hold_expired:
+                  summary: Hold expired (or was released/failed earlier); nothing else released
+                  value:
+                    error:
+                      code: HOLD_EXPIRED
+                      message: "Hold has expired"
+                      details: {hold_id: "9f1c2b7a4e6d4a0f8b3c5d2e1a7f6c90"}
+                hold_already_paid:
+                  summary: Hold was already paid; no second booking
+                  value:
+                    error:
+                      code: HOLD_ALREADY_PAID
+                      message: "Hold is already paid"
+                      details: {booking_id: "3b8e5c1d9a4f4e2b8c7d6a5f4e3d2c1b"}
+                seat_taken:
+                  summary: A seat was confirmed by another booking (defensive)
+                  value:
+                    error:
+                      code: SEAT_TAKEN
+                      message: "One or more seats are no longer available"
+                      details: {conflicting_seats: ["R7-S2"]}
+                hold_limit:
+                  summary: Hold contains more than 6 seats (defensive)
+                  value:
+                    error:
+                      code: HOLD_LIMIT_EXCEEDED
+                      message: "At most 6 seats can be booked"
+                      details: {hold_seats: 7, max_seats: 6}
+
+  /api/bookings:
+    get:
+      tags: [bookings]
+      operationId: listBookings
+      summary: Caller's confirmed bookings, newest first
+      description: Only the caller's bookings are returned; never another user's. Empty list if none.
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Booking list
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [bookings]
+                properties:
+                  bookings:
+                    type: array
+                    items: {$ref: '#/components/schemas/Booking'}
+              example:
+                bookings:
+                  - id: "3b8e5c1d9a4f4e2b8c7d6a5f4e3d2c1b"
+                    ticket_code: "CT-7K2M9Q"
+                    status: confirmed
+                    created_at: "2026-12-25T14:02:11Z"
+                    total: 300000
+                    movie: {id: 1, title: "بندر نئون", poster_url: /posters/neon-harbor.svg}
+                    showtime: {id: 11, hall: "سالن اصلی", starts_at: "2026-12-25T14:30:00Z"}
+                    seats:
+                      - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                      - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+
+  /api/bookings/{booking_id}:
+    get:
+      tags: [bookings]
+      operationId: getBooking
+      summary: Booking confirmation for its owner
+      description: Owner only. Another user's booking id, or an unknown id, returns 404 NOT_FOUND.
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: booking_id
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[0-9a-f]{32}$'}
+      responses:
+        '200':
+          description: Booking
+          headers:
+            Cache-Control:
+              schema: {type: string}
+              description: Always `no-store`.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Booking'}
+              example:
+                id: "3b8e5c1d9a4f4e2b8c7d6a5f4e3d2c1b"
+                ticket_code: "CT-7K2M9Q"
+                status: confirmed
+                created_at: "2026-12-25T14:02:11Z"
+                total: 300000
+                movie: {id: 1, title: "بندر نئون", poster_url: /posters/neon-harbor.svg}
+                showtime: {id: 11, hall: "سالن اصلی", starts_at: "2026-12-25T14:30:00Z"}
+                seats:
+                  - {seat_id: "R3-S7", row: 3, seat: 7, tier: standard, price: 120000}
+                  - {seat_id: "R7-S2", row: 7, seat: 2, tier: vip, price: 180000}
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          description: Booking not found or not owned by the caller
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example:
+                error:
+                  code: NOT_FOUND
+                  message: "Booking not found"
+                  details: {}
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: ct_session
+      description: Opaque server-side session token; HttpOnly; SameSite=Lax; Secure in production.
+
+  responses:
+    Unauthenticated:
+      description: No valid session (missing, invalid, or expired cookie)
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example:
+            error:
+              code: UNAUTHENTICATED
+              message: "Authentication required"
+              details: {}
+
+  schemas:
+    ErrorCode:
+      type: string
+      description: |
+        Machine-readable error code. The frontend maps codes to Persian copy.
+        FORBIDDEN and INTERNAL_ERROR are reserved (not expected in normal flows);
+        HOLD_ALREADY_PAID and RATE_LIMITED are contract additions for AC-30 and login throttling.
+      enum:
+        - VALIDATION_ERROR
+        - UNAUTHENTICATED
+        - INVALID_CREDENTIALS
+        - EMAIL_TAKEN
+        - NOT_FOUND
+        - SEAT_TAKEN
+        - HOLD_EXPIRED
+        - HOLD_ALREADY_PAID
+        - HOLD_LIMIT_EXCEEDED
+        - PAYMENT_FAILED
+        - SHOWTIME_PAST
+        - RATE_LIMITED
+        - FORBIDDEN
+        - INTERNAL_ERROR
+
+    ErrorDetail:
+      type: object
+      required: [code, message]
+      properties:
+        code: {$ref: '#/components/schemas/ErrorCode'}
+        message:
+          type: string
+          description: English diagnostic message for logs/tests; never shown to end users.
+        details:
+          type: object
+          additionalProperties: true
+          description: |
+            Code-specific data. Known keys:
+            SEAT_TAKEN -> conflicting_seats (string[]);
+            HOLD_LIMIT_EXCEEDED -> requested_seats/hold_seats (int), max_seats (int);
+            SHOWTIME_PAST -> showtime_id (int);
+            HOLD_EXPIRED/PAYMENT_FAILED -> hold_id (string), released_seats (string[], PAYMENT_FAILED only);
+            HOLD_ALREADY_PAID -> booking_id (string);
+            RATE_LIMITED -> retry_after_seconds (int);
+            VALIDATION_ERROR -> field (string, optional).
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {$ref: '#/components/schemas/ErrorDetail'}
+
+    User:
+      type: object
+      required: [id, display_name, email]
+      properties:
+        id: {type: integer}
+        display_name: {type: string}
+        email: {type: string, format: email}
+
+    RegisterRequest:
+      type: object
+      required: [display_name, email, password]
+      properties:
+        display_name: {type: string, minLength: 1, maxLength: 60}
+        email: {type: string, format: email, maxLength: 254}
+        password: {type: string, minLength: 8, maxLength: 128, writeOnly: true}
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email, maxLength: 254}
+        password: {type: string, minLength: 1, maxLength: 128, writeOnly: true}
+
+    SeatTier:
+      type: string
+      enum: [standard, vip]
+      description: standard = rows 1-6 (120000 Toman), vip = rows 7-8 (180000 Toman).
+
+    SeatState:
+      type: string
+      enum: [available, held, sold]
+
+    MovieSummary:
+      type: object
+      required: [id, slug, title, genre, duration_minutes, rating, poster_url]
+      properties:
+        id: {type: integer}
+        slug: {type: string}
+        title: {type: string, description: Persian title}
+        genre: {type: string}
+        duration_minutes: {type: integer}
+        rating: {type: number, minimum: 0, maximum: 5}
+        poster_url: {type: string, description: Frontend-served path, e.g. /posters/neon-harbor.svg}
+
+    Showtime:
+      type: object
+      required: [id, movie_id, hall, starts_at, is_past, total_seats, available_seats, held_seats, sold_seats, price_min, price_max]
+      properties:
+        id: {type: integer}
+        movie_id: {type: integer}
+        hall: {type: string}
+        starts_at: {type: string, format: date-time, description: UTC ISO-8601}
+        is_past: {type: boolean, description: True when starts_at <= server now; not bookable.}
+        total_seats: {type: integer}
+        available_seats: {type: integer}
+        held_seats: {type: integer}
+        sold_seats: {type: integer}
+        price_min: {type: integer, description: Toman}
+        price_max: {type: integer, description: Toman}
+
+    ShowtimeDetail:
+      allOf:
+        - $ref: '#/components/schemas/Showtime'
+        - type: object
+          required: [movie_title, movie_poster_url]
+          properties:
+            movie_title: {type: string}
+            movie_poster_url: {type: string}
+
+    MovieDetail:
+      type: object
+      required: [id, slug, title, synopsis, director, cast, genre, duration_minutes, rating, poster_url, upcoming_showtimes]
+      properties:
+        id: {type: integer}
+        slug: {type: string}
+        title: {type: string}
+        synopsis: {type: string}
+        director: {type: string}
+        cast:
+          type: array
+          items: {type: string}
+        genre: {type: string}
+        duration_minutes: {type: integer}
+        rating: {type: number, minimum: 0, maximum: 5}
+        poster_url: {type: string}
+        upcoming_showtimes:
+          type: array
+          description: Showtimes with starts_at > now, ascending by starts_at.
+          items: {$ref: '#/components/schemas/Showtime'}
+
+    SeatStateItem:
+      type: object
+      required: [seat_id, row, seat, tier, price, state, held_by_me, hold_id]
+      properties:
+        seat_id: {type: string, pattern: '^R[1-8]-S([1-9]|10)$', example: R3-S7}
+        row: {type: integer, minimum: 1, maximum: 8}
+        seat: {type: integer, minimum: 1, maximum: 10}
+        tier: {$ref: '#/components/schemas/SeatTier'}
+        price: {type: integer, description: Toman}
+        state: {$ref: '#/components/schemas/SeatState'}
+        held_by_me: {type: boolean, description: True only when the requesting user owns the unexpired hold on this seat.}
+        hold_id:
+          type: [string, 'null']
+          description: The caller's active hold id on this seat, or null (always null for guests or other users' holds).
+
+    SeatMap:
+      type: object
+      required: [showtime, server_time, rows, seats_per_row, seats]
+      properties:
+        showtime: {$ref: '#/components/schemas/ShowtimeDetail'}
+        server_time: {type: string, format: date-time, description: Server UTC time used for state; lets the client correct clock skew for the countdown.}
+        rows: {type: integer, enum: [8]}
+        seats_per_row: {type: integer, enum: [10]}
+        seats:
+          type: array
+          description: All 80 seats, ordered by row then seat. Row 1 is nearest the screen.
+          minItems: 80
+          maxItems: 80
+          items: {$ref: '#/components/schemas/SeatStateItem'}
+
+    Seat:
+      type: object
+      required: [seat_id, row, seat, tier, price]
+      properties:
+        seat_id: {type: string, pattern: '^R[1-8]-S([1-9]|10)$'}
+        row: {type: integer, minimum: 1, maximum: 8}
+        seat: {type: integer, minimum: 1, maximum: 10}
+        tier: {$ref: '#/components/schemas/SeatTier'}
+        price: {type: integer, description: Toman}
+
+    CreateHoldRequest:
+      type: object
+      required: [showtime_id, seat_ids]
+      properties:
+        showtime_id: {type: integer, minimum: 1}
+        seat_ids:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {type: string, pattern: '^R[1-8]-S([1-9]|10)$'}
+          description: |
+            Unique seat labels. Empty, duplicate, or malformed ids -> 400 VALIDATION_ERROR.
+            More than 6 unique seats is a business-rule rejection: 409 HOLD_LIMIT_EXCEEDED
+            (check the count before schema validation so it is never reported as 400).
+
+    HoldStatus:
+      type: string
+      enum: [active, paid, released, expired, failed]
+      description: |
+        active = unexpired hold; paid = converted to a booking; released = cancelled by user;
+        expired = TTL passed; failed = simulated payment failure (seats released).
+
+    Hold:
+      type: object
+      required: [id, showtime_id, status, created_at, expires_at, total, seats, booking_id]
+      properties:
+        id: {type: string, pattern: '^[0-9a-f]{32}$', description: Opaque UUID4 hex hold id}
+        showtime_id: {type: integer}
+        status: {$ref: '#/components/schemas/HoldStatus'}
+        created_at: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time, description: created_at + 600 seconds}
+        total: {type: integer, description: Server-computed sum of seat prices in Toman}
+        seats:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items: {$ref: '#/components/schemas/Seat'}
+        booking_id:
+          type: [string, 'null']
+          description: Set when status is paid; null otherwise.
+
+    PayRequest:
+      type: object
+      properties:
+        simulate_failure:
+          type: boolean
+          default: false
+          description: |
+            Frozen test hook (AC-27). true = deterministic simulated failure (402 PAYMENT_FAILED,
+            hold failed, seats released immediately). Absent or false = successful payment.
+
+    Booking:
+      type: object
+      required: [id, ticket_code, status, created_at, total, movie, showtime, seats]
+      properties:
+        id: {type: string, pattern: '^[0-9a-f]{32}$', description: Opaque UUID4 hex booking id}
+        ticket_code:
+          type: string
+          pattern: '^CT-[A-HJ-NP-Z2-9]{6}$'
+          example: CT-7K2M9Q
+          description: Unique; CT- + 6 chars from A-Z excluding I and O, and digits 2-9. Render LTR-isolated.
+        status: {type: string, enum: [confirmed]}
+        created_at: {type: string, format: date-time}
+        total: {type: integer, description: Toman}
+        movie:
+          type: object
+          required: [id, title, poster_url]
+          properties:
+            id: {type: integer}
+            title: {type: string}
+            poster_url: {type: string}
+        showtime:
+          type: object
+          required: [id, hall, starts_at]
+          properties:
+            id: {type: integer}
+            hall: {type: string}
+            starts_at: {type: string, format: date-time}
+        seats:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items: {$ref: '#/components/schemas/Seat'}

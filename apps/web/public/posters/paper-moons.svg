@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Paper Moons poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080812"/><stop offset=".6" stop-color="#151326"/><stop offset="1" stop-color="#0a0912"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#fff3d6"/><stop offset=".6" stop-color="#e9c98a"/><stop offset="1" stop-color="#8a6a36"/>
+    </radialGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#6b5a44"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <g fill="#f5f0e6" opacity=".5">
+    <circle cx="80" cy="110" r="2"/><circle cx="520" cy="90" r="2"/><circle cx="160" cy="230" r="1.5"/>
+    <circle cx="470" cy="250" r="1.5"/><circle cx="90" cy="380" r="1.2"/><circle cx="540" cy="420" r="1.2"/>
+    <circle cx="240" cy="80" r="1.4"/><circle cx="380" cy="150" r="1.6"/><circle cx="60" cy="560" r="1.2"/>
+  </g>
+  <path d="M300 140c-96 0-170 78-170 176 0 96 74 170 170 170 86 0 156-66 168-152-40 22-86 26-130 10-84-30-134-124-104-208 10-30 28-56 52-74-24 46-22 102 6 146 32 50 96 78 156 68-10 20-74 20-148 20z" fill="url(#moon)" transform="translate(20 40) scale(1.25)"/>
+  <g transform="translate(300 520)">
+    <path d="M-140 0l64-120 76 70 76-70 64 120z" fill="url(#fold)" opacity=".9"/>
+    <path d="M-76-120l1 120M76-50L0 0" stroke="#3a2f24" stroke-width="3" fill="none" opacity=".7"/>
+  </g>
+  <path d="M0 690c120-30 240-30 300-10 60-20 180-20 300 10v210H0z" fill="#0a0912"/>
+  <g stroke="#2fd6c9" stroke-width="2" fill="none" opacity=".7">
+    <path d="M70 760h120M410 760h120"/>
+  </g>
+  <text x="300" y="790" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="64" font-weight="800" fill="#f5f0e6">ماه‌های کاغذی</text>
+  <text x="300" y="830" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" fill="#ffd9a0" letter-spacing="2">PAPER MOONS</text>
+</svg>

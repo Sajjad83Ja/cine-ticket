@@ -2,75 +2,179 @@
   "project": "CineTicket — Persian RTL cinema ticket booking",
   "tracks": {
     "requirements": {
-      "percent": 10,
-      "stage": "intake done; research + requirements",
-      "status": "active",
+      "percent": 100,
+      "stage": "approved at Gate 1 (v1.1, hero interactive GLB)",
+      "status": "done",
       "mode": "subagent",
       "agents": "researcher-requirements",
-      "updated": "2026-12-24T16:23:24+00:00"
+      "updated": "2026-12-24T16:39:23+00:00"
     },
     "design": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "approved at Gate 2; contract frozen v1.0.0",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "architect",
+      "updated": "2026-12-24T17:05:17+00:00"
     },
     "backend": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "T2-T10 done; 43 tests pass; 10-thread race verified",
+      "status": "done",
+      "mode": "agent-team",
+      "agents": "backend-dev",
+      "updated": "2026-12-24T18:54:04+00:00"
     },
     "frontend": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "Hero redesign: film-archive shelf + dual theme, Blender hero removed; QA round 2 done; typecheck/build ok; 43 API tests pass",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "frontend-dev",
+      "updated": "2026-12-25T22:15:12+00:00"
     },
     "testing": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "QA pass: 47 pytest tests, 193/194 + retest 13/13; D1 fixed & retested",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "qa-tester",
+      "updated": "2026-12-24T23:00:54+00:00"
     },
     "security": {
-      "percent": 0,
-      "stage": "not started",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "PASS WITH NOTES; S1/S4/S5 fixed & retested; S2/S3/S6/S7 accepted",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "security-reviewer",
+      "updated": "2026-12-24T23:00:55+00:00"
     },
     "deploy": {
-      "percent": 0,
-      "stage": "awaiting approval (boxd.sh)",
-      "status": "todo",
-      "updated": null,
-      "mode": null,
-      "agents": null
+      "percent": 100,
+      "stage": "live at https://cine-ticket.nyc.boxd.sh @ 6c17e85 (hero redesign)",
+      "status": "done",
+      "mode": "subagent",
+      "agents": "deployer",
+      "updated": "2026-12-25T22:21:26+00:00"
     }
   },
   "git": {
     "branch": "build/cinema-ticket",
     "remote": "https://github.com/Sajjad83Ja/cine-ticket.git",
-    "last_commit": null,
-    "last_stage": null,
+    "last_commit": "724ba8b",
+    "last_stage": "12-redeploy",
     "pending_push": false,
-    "updated": null,
-    "checkpoints": []
+    "updated": "2026-12-25T22:21:56+00:00",
+    "checkpoints": [
+      {
+        "stage": "01-intake",
+        "commit": "00617bd",
+        "message": "chore: scaffold workflow, agents, hooks and intake answers\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "02-research",
+        "commit": "2fef385",
+        "message": "docs(cinema-ticket): research notes and requirements\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "02-research",
+        "commit": "8586dbd",
+        "message": "docs(cinema-ticket): approved requirements v1.1 (interactive GLB hero)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "03-architecture",
+        "commit": "6476326",
+        "message": "docs(cinema-ticket): architecture, UML, frozen OpenAPI contract, task board\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "04-3d-assets",
+        "commit": "7b7dd6f",
+        "message": "feat(assets): Blender cinema hero GLB and fallback poster\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "04-backend",
+        "commit": "f6dd116",
+        "message": "feat(api): FastAPI + SQLite backend with atomic seat locking and tests\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "05-frontend",
+        "commit": "594f5b1",
+        "message": "feat(web): Persian RTL React frontend with seat map, checkout and R3F hero\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "06-qa",
+        "commit": "2fa9551",
+        "message": "test(cinema-ticket): QA report, test matrix results and defect log (D1)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "08-defect-fixes",
+        "commit": "ea1f782",
+        "message": "fix(api): reject paying a hold after showtime start with 409 SHOWTIME_PAST (D1)\n\nContract v1.0.1 additive clarification; regression test added.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "07-security",
+        "commit": "db8795f",
+        "message": "docs(security): security review report and S1 defect record\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "08-defect-fixes",
+        "commit": "ae2d6a6",
+        "message": "fix(api): bound integer ids (S1) and add security headers/CSP (S4); gitignore WAL files (S5)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "09-final",
+        "commit": "039f1f0",
+        "message": "docs: final report, QA/security results and run log\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "final-record",
+        "commit": "3e2d970",
+        "message": "chore: final state record, mcp example, qa-tester visual-QA addendum\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "10-deploy",
+        "commit": "5d069fb",
+        "message": "docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 3e2d970\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "final-record",
+        "commit": "193b6d0",
+        "message": "chore: record deploy in state and run log\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "11-hero-redesign",
+        "commit": "6c17e85",
+        "message": "feat(web): film-archive shelf hero + warm dual theme; remove Blender hero\n\n- Hero.tsx/hero.css rebuilt: 3D shelf of clothbound cases, active cover, disc slide + spin, inline details panel (desktop) / bottom sheet (mobile)\n- Theme system (dark espresso / light archival paper) with header toggle and persistence; tokens for all colours\n- Markazi Text display font self-hosted (OFL); three/R3F/drei removed with Hero3D and hero.glb\n- Docs: hero-art-direction.md, THIRD_PARTY.md; Playwright screenshot rounds + probes\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      },
+      {
+        "stage": "12-redeploy",
+        "commit": "724ba8b",
+        "message": "docs(deploy): live at https://cine-ticket.nyc.boxd.sh @ 6c17e85 (hero redesign)\n\nRedeployed on existing boxd machine cine-ticket: fast-forwarded to 6c17e85, rebuilt apps/web on the machine, restarted cineticket.service. API unchanged since 3e2d970. Live smoke verified.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>",
+        "pushed": true
+      }
+    ]
   },
   "deploy": {
-    "url": null,
-    "commit": null,
-    "approved": false,
-    "updated": null
+    "url": "https://cine-ticket.nyc.boxd.sh",
+    "commit": "6c17e85",
+    "approved": true,
+    "updated": "2026-12-25T22:21:26+00:00",
+    "note": "Redeployed hero redesign (user requested /boxd-cli) on existing machine cine-ticket; API unchanged since 3e2d970; web rebuilt on machine."
   }
 }

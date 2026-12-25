@@ -20,6 +20,7 @@ marked "Local addendum/guardrails (this project, not upstream)".
 | Cloudflare security-audit-skill | github.com/cloudflare/security-audit-skill | ff8913c reviewed | MIT | **Not vendored** (~2 MB, full audit = 120-150 agents); guidance pattern only in local security-review skill | security-reviewer |
 | GSAP + Lenis libraries | gsap.com / github.com/darkroomengineering/lenis | per project | GSAP standard license / MIT | Installed per generated project via npm | frontend-dev |
 | Vazirmatn font | github.com/rastikerdar/vazirmatn | per project | OFL | Per generated project | frontend-dev |
+| Markazi Text font | github.com/BornaIz/markazitext (via @fontsource/markazi-text 6.0.0) | 6.0.0 | OFL-1.1 | Self-hosted in `apps/web/public/fonts/markazi/` with OFL.txt (hero Persian display type) | frontend-dev |
 
 Rejected (would replace or bloat the graded system): gstack, agency-agents,
 claude-mem, Webild, Google Flow, Anime.js (duplicates GSAP), Hallmark alongside
